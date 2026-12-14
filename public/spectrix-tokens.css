@@ -1,0 +1,72 @@
+/* ============================================================
+   SPECTRIX design tokens — SINGLE SOURCE OF TRUTH
+   Mirrors tailwind.config.js. Lab pages, hubs and shell import
+   this file; never hardcode these values elsewhere.
+   ============================================================ */
+
+:root {
+  /* Background ramp (midnight) */
+  --sx-midnight-950: #030711;
+  --sx-midnight-900: #060b18;
+  --sx-midnight-800: #0a1122;
+  --sx-midnight-700: #101a33;
+  --sx-midnight-600: #16233f;
+
+  /* Primary accent — electric cyan (volt) */
+  --sx-volt-300: #67e8f9;
+  --sx-volt-400: #22d3ee;
+  --sx-volt-500: #06b6d4;
+  --sx-volt-600: #0891b2;
+
+  /* Secondary accent — neon blue */
+  --sx-neon-300: #93c5fd;
+  --sx-neon-400: #60a5fa;
+  --sx-neon-500: #3b82f6;
+
+  /* Tertiary accent — golden amber (analog track) */
+  --sx-amber-300: #fcd34d;
+  --sx-amber-400: #fbbf24;
+  --sx-amber-500: #f59e0b;
+
+  /* Text */
+  --sx-text-primary: #f8fafc;
+  --sx-text-secondary: #cbd5e1;
+  --sx-text-muted: #94a3b8;
+  --sx-text-faint: #64748b;
+
+  /* Fonts */
+  --sx-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --sx-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --sx-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii */
+  --sx-radius-sm: 0.5rem;
+  --sx-radius-md: 0.75rem;
+  --sx-radius-lg: 1rem;
+  --sx-radius-xl: 1.25rem;
+
+  /* Shadows / glows */
+  --sx-glow-cyan: 0 0 24px rgba(34, 211, 238, 0.35), 0 0 60px rgba(34, 211, 238, 0.12);
+  --sx-glow-amber: 0 0 24px rgba(251, 191, 36, 0.30), 0 0 60px rgba(251, 191, 36, 0.10);
+  --sx-card-border: rgba(255, 255, 255, 0.10);
+
+  /* Track accents */
+  --sx-track-analog: var(--sx-amber-400);
+  --sx-track-digital: var(--sx-volt-400);
+
+  /* Theme surfaces (dark default; [data-theme="light"] overrides) */
+  --sx-bg: var(--sx-midnight-950);
+  --sx-bg-raised: var(--sx-midnight-800);
+  --sx-border: rgba(255, 255, 255, 0.10);
+  --sx-heading: var(--sx-text-primary);
+  --sx-body: var(--sx-text-secondary);
+}
+
+[data-theme='light'] {
+  --sx-bg: #f4f7fb;
+  --sx-bg-raised: #ffffff;
+  --sx-border: rgba(2, 8, 23, 0.12);
+  --sx-heading: #0b1220;
+  --sx-body: #334155;
+  --sx-text-muted: #64748b;
+}

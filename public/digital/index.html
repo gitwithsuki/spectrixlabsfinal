@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-track="digital">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Electronics Lab | SPECTRIX Engineering Labs</title>
+    <meta name="description" content="Seven digital electronics virtual labs: logic gates, transistor gates, Boolean algebra and K-maps, universal gates, adders and subtractors, arithmetic circuits and BCD arithmetic on a breadboard." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/spectrix-tokens.css" />
+    <style>
+      /* Self-hosted fonts (same @font-face rules as the home page) */
+      @font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/fonts/inter-var.woff2') format('woff2'); }
+      @font-face { font-family:'Space Grotesk'; font-style:normal; font-weight:300 700; font-display:swap; src:url('/fonts/space-grotesk-var.woff2') format('woff2'); }
+      @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('/fonts/jetbrains-mono-var.woff2') format('woff2'); }
+    </style>
+    <link rel="stylesheet" href="/spectrix-hub.css" />
+  </head>
+  <body>
+    <header class="hub-header">
+      <div class="container hub-header-inner">
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true"><img src="/spectrix-logo.svg" alt="" width="26" height="35"/></span>
+          <span class="logo-text">SPECTRI<span>X</span></span>
+        </a>
+        <nav class="header-nav" aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/analog/" >Analog</a>
+          <a href="/digital/" aria-current="page">Digital</a>
+          <a href="/" class="nav-cta">Back to Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hub-hero container">
+        <p class="hub-eyebrow">Track 02 &middot; Virtual Laboratory</p>
+        <h1 class="hub-title">DIGITAL ELECTRONICS LAB</h1>
+        <p class="hub-lead">
+          Explore logic gates, Boolean algebra, adders, digital circuits and practical
+          experiments through seven interactive virtual labs — from basic gates to
+          breadboard-style arithmetic circuits.
+        </p>
+        <p class="hub-tagline">Beyond Circuits. Beyond Limits.</p>
+        <div class="accent-bar" aria-hidden="true"></div>
+        <div class="hero-actions">
+          <a class="btn btn-accent" id="start-btn" href="/digital/Digital_1A.html">Start at Level 1A</a>
+          <a class="btn btn-ghost" href="/analog/">Analog Track</a>
+        </div>
+      </section>
+
+      <section class="hub-levels container" aria-label="Digital lab levels">
+        <div class="levels-grid" id="levels-grid">
+          <noscript>
+            <p>Enable JavaScript to see the level list, or open labs directly:
+              <a href="/digital/Digital_1A.html">1A</a>,
+              <a href="/digital/Digital_1B.html">1B</a>,
+              <a href="/digital/Digital_1C.html">1C</a>,
+              <a href="/digital/Digital_1D.html">1D</a>,
+              <a href="/digital/Digital_2A.html">2A</a>,
+              <a href="/digital/Digital_2B.html">2B</a>,
+              <a href="/digital/Digital_2C.html">2C</a>.
+            </p>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> SPECTRIX Engineering Labs. All rights reserved.</p>
+        <p class="tagline">Beyond Circuits. Beyond Limits.</p>
+        <p class="legal-links"><a href="/terms.html">Terms</a> &middot; <a href="/privacy.html">Privacy</a></p>
+      </div>
+    </footer>
+
+    <script src="/spectrix-registry.js"></script>
+    <script src="/spectrix-cloud-loader.js"></script>
+    <script>
+      (function () {
+        var track = document.documentElement.getAttribute('data-track');
+        var grid = document.getElementById('levels-grid');
+        var completed = window.SPECTRIX_COMPLETED();
+        var levels = window.SPECTRIX_TRACK(track);
+
+        levels.forEach(function (lv) {
+          var card = document.createElement('a');
+          card.className = 'level-card' + (completed[lv.id] ? ' is-done' : '');
+          card.href = lv.path;
+          card.innerHTML =
+            '<span class="done-tick" aria-label="completed">&#10003;</span>' +
+            '<span class="level-badge">Level ' + lv.level + '</span>' +
+            '<h2 class="level-title"></h2>' +
+            '<p class="level-summary"></p>' +
+            '<span class="level-cta">Open lab <span class="arrow">&rarr;</span></span>';
+          card.querySelector('.level-title').textContent = lv.title;
+          card.querySelector('.level-summary').textContent = lv.summary;
+          grid.appendChild(card);
+        });
+
+        // Re-colour the cards when progress is loaded from the user's account
+        window.addEventListener('spectrix:progress-synced', function () {
+          var c = window.SPECTRIX_COMPLETED();
+          Array.prototype.forEach.call(grid.querySelectorAll('.level-card'), function (card, i) {
+            card.classList.toggle('is-done', !!c[levels[i].id]);
+          });
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>

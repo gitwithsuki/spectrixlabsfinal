@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | SPECTRIX Engineering Labs</title>
+    <meta name="description" content="Sign in to SPECTRIX Engineering Labs to save your lab progress and see it on any device." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/spectrix-tokens.css" />
+    <style>
+      @font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/fonts/inter-var.woff2') format('woff2'); }
+      @font-face { font-family:'Space Grotesk'; font-style:normal; font-weight:300 700; font-display:swap; src:url('/fonts/space-grotesk-var.woff2') format('woff2'); }
+      @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('/fonts/jetbrains-mono-var.woff2') format('woff2'); }
+    </style>
+    <link rel="stylesheet" href="/spectrix-hub.css" />
+    <link rel="stylesheet" href="/spectrix-pages.css" />
+    <script>try{var t=localStorage.getItem('spectrix-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+  </head>
+  <body>
+    <header class="hub-header">
+      <div class="container hub-header-inner">
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true"><img src="/spectrix-logo.svg" alt="" width="26" height="35"/></span>
+          <span class="logo-text">SPECTRI<span>X</span></span>
+        </a>
+        <nav class="header-nav" aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/analog/">Analog</a>
+          <a href="/digital/">Digital</a>
+          <a href="/" class="nav-cta">Back to Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pg">
+      <div class="container">
+
+        <section id="st-loading" class="auth-wrap card"><p style="color:var(--sx-text-muted);text-align:center">Loading your account&hellip;</p></section>
+
+        <section id="st-off" class="auth-wrap card hidden">
+          <h1 class="h3">Accounts are not switched on yet</h1>
+          <p style="color:var(--sx-body);font-size:14.5px;line-height:1.65">Sign-in and saved progress will appear here soon. In the meantime every lab works as usual, and your &ldquo;Mark complete&rdquo; ticks are kept in this browser.</p>
+          <p style="margin-top:14px"><a class="btn btn-accent" href="/">Back to Home</a></p>
+        </section>
+
+        <section id="st-auth" class="auth-wrap hidden">
+          <p class="pg-eyebrow" style="text-align:center">Your profile</p>
+          <h1 class="pg-title" style="text-align:center;font-size:clamp(26px,4vw,36px)">Save your progress</h1>
+          <p class="pg-meta" style="text-align:center;margin-bottom:22px">Sign in to keep track of every lab you complete, on any device.</p>
+          <div class="card">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" id="tab-in" aria-selected="true">Sign in</button>
+              <button type="button" role="tab" id="tab-up" aria-selected="false">Create account</button>
+            </div>
+
+            <button type="button" class="btn-google" id="btn-google">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4.1 7-10.1 7-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+            <p style="margin-top:10px;font-size:12.5px;color:var(--sx-text-muted);text-align:center;line-height:1.5">By continuing with Google you confirm you are 18+ and agree to our <a href="/terms.html" target="_blank" rel="noopener" style="text-decoration:underline">Terms</a> and <a href="/privacy.html" target="_blank" rel="noopener" style="text-decoration:underline">Privacy Policy</a>.</p>
+            <div class="divider">or with email</div>
+
+            <form id="form-auth" novalidate>
+              <div class="field hidden" id="f-name"><label for="in-name">Full name</label><input id="in-name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" required /></div>
+              <div class="field"><label for="in-pass">Password</label><input id="in-pass" type="password" autocomplete="current-password" minlength="8" required /></div>
+              <label class="check hidden" id="f-terms"><input type="checkbox" id="in-terms" /><span>I am 18 or older and I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+              <button type="submit" class="btn btn-accent btn-full" id="btn-submit">Sign in</button>
+              <p style="text-align:center;margin-top:14px" id="f-forgot"><button type="button" class="link-btn" id="btn-forgot">Forgot password?</button></p>
+              <div class="msg" id="auth-msg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="st-recovery" class="auth-wrap hidden">
+          <div class="card">
+            <h1 class="h3">Set a new password</h1>
+            <form id="form-reset" novalidate>
+              <div class="field"><label for="rs-pass">New password</label><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required /></div>
+              <button type="submit" class="btn btn-accent btn-full">Update password</button>
+              <div class="msg" id="rs-msg" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="st-dash" class="hidden">
+          <div class="card who">
+            <div class="who-left">
+              <div class="avatar" id="d-avatar"></div>
+              <div><h1 id="d-name"></h1><p id="d-email"></p></div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-signout">Sign out</button>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="ring" id="d-ring"><div class="ring-in"><div><b id="d-pct">0%</b><span>complete</span></div></div></div>
+              <p class="stat" id="d-count"></p>
+              <p style="text-align:center;margin-top:16px"><a class="btn btn-accent" id="d-continue" href="/">Continue learning</a></p>
+            </div>
+            <div class="card">
+              <h2 class="h3">Progress by track</h2>
+              <div class="track-row"><div class="track-head"><span>Analog Electronics</span><span id="d-a-n"></span></div><div class="bar analog"><i id="d-a-bar"></i></div></div>
+              <div class="track-row"><div class="track-head"><span>Digital Electronics</span><span id="d-d-n"></span></div><div class="bar digital"><i id="d-d-bar"></i></div></div>
+              <p style="margin-top:18px;color:var(--sx-text-muted);font-size:13.5px;line-height:1.6">Open any lab and press <strong>Mark complete</strong> when you finish it. It is saved to your account automatically.</p>
+            </div>
+          </div>
+
+          <div class="grid2" style="grid-template-columns:1fr 1fr">
+            <div class="card"><h2 class="h3">Analog labs</h2><ul class="labs" id="d-list-analog"></ul></div>
+            <div class="card"><h2 class="h3">Digital labs</h2><ul class="labs" id="d-list-digital"></ul></div>
+          </div>
+
+          <div class="card danger sub">
+            <h2 class="h3">Your data</h2>
+            <p>You can reset your saved progress at any time. To delete your whole account, email <a style="color:var(--sx-volt-400);text-decoration:underline" href="mailto:sukirthanm.ec26@bitsathy.ac.in">sukirthanm.ec26@bitsathy.ac.in</a> from your account email address. See the <a style="color:var(--sx-volt-400);text-decoration:underline" href="/privacy.html">Privacy Policy</a>.</p>
+            <button type="button" class="btn-danger" id="btn-reset">Reset my progress</button>
+            <div class="msg" id="d-msg" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+    <script src="/spectrix-registry.js"></script>
+    <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var STATES = ['st-loading', 'st-off', 'st-auth', 'st-recovery', 'st-dash'];
+      var mode = 'in';
+      var recovery = false;
+
+      function show(id) { STATES.forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); }
+      function msg(el, text, kind) { el.textContent = text || ''; el.className = 'msg' + (text ? ' show ' + kind : ''); }
+      function cloud() { return window.SpectrixCloud; }
+
+      /* ---------- sign in / sign up form ---------- */
+      function setMode(m) {
+        mode = m;
+        var up = m === 'up';
+        $('tab-in').setAttribute('aria-selected', String(!up));
+        $('tab-up').setAttribute('aria-selected', String(up));
+        $('f-name').classList.toggle('hidden', !up);
+        $('f-terms').classList.toggle('hidden', !up);
+        $('f-forgot').classList.toggle('hidden', up);
+        $('btn-submit').textContent = up ? 'Create account' : 'Sign in';
+        $('in-pass').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
+        msg($('auth-msg'), '');
+      }
+      $('tab-in').addEventListener('click', function () { setMode('in'); });
+      $('tab-up').addEventListener('click', function () { setMode('up'); });
+      if (location.hash === '#signup') setMode('up');
+
+      $('btn-google').addEventListener('click', function () {
+        cloud().signInWithGoogle().then(function (r) { if (r.error) msg($('auth-msg'), r.error, 'err'); });
+      });
+
+      $('btn-forgot').addEventListener('click', function () {
+        var email = $('in-email').value.trim();
+        if (!email) { msg($('auth-msg'), 'Enter your email above, then press "Forgot password?" again.', 'err'); return; }
+        cloud().resetPassword(email).then(function (r) {
+          if (r.error) msg($('auth-msg'), r.error, 'err');
+          else msg($('auth-msg'), 'If an account exists for ' + email + ', we have sent a password reset link.', 'ok');
+        });
+      });
+
+      $('form-auth').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = $('in-email').value.trim(), pass = $('in-pass').value, name = $('in-name').value.trim();
+        var out = $('auth-msg');
+        if (!email || !/^\S+@\S+\.\S+$/.test(email)) return msg(out, 'Please enter a valid email address.', 'err');
+        if (pass.length < 8) return msg(out, 'Password must be at least 8 characters.', 'err');
+        var btn = $('btn-submit'); btn.disabled = true; msg(out, '');
+        var p;
+        if (mode === 'up') {
+          if (!name) { btn.disabled = false; return msg(out, 'Please enter your name.', 'err'); }
+          if (!$('in-terms').checked) { btn.disabled = false; return msg(out, 'Please confirm you are 18+ and accept the Terms and Privacy Policy.', 'err'); }
+          p = cloud().signUp(email, pass, name).then(function (r) {
+            if (r.error) msg(out, r.error, 'err');
+            else if (r.needsConfirm) msg(out, 'Account created! Check your email (' + email + ') and click the confirmation link to finish.', 'ok');
+          });
+        } else {
+          p = cloud().signIn(email, pass).then(function (r) { if (r.error) msg(out, r.error, 'err'); });
+        }
+        p.then(function () { btn.disabled = false; });
+      });
+
+      $('form-reset').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pw = $('rs-pass').value;
+        if (pw.length < 8) return msg($('rs-msg'), 'Password must be at least 8 characters.', 'err');
+        cloud().updatePassword(pw).then(function (r) {
+          if (r.error) return msg($('rs-msg'), r.error, 'err');
+          recovery = false; render();
+        });
+      });
+
+      /* ---------- dashboard ---------- */
+      function pctOf(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+      function renderList(ul, levels, done) {
+        ul.textContent = '';
+        levels.forEach(function (lv) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = lv.path;
+          if (done[lv.id]) a.className = 'is-done';
+          var dot = document.createElement('span'); dot.className = 'dot'; dot.textContent = '\u2713';
+          var l = document.createElement('span'); l.className = 'lvl'; l.textContent = 'Level ' + lv.level;
+          var t = document.createElement('span'); t.textContent = lv.title;
+          var g = document.createElement('span'); g.className = 'go'; g.textContent = done[lv.id] ? 'Review' : 'Start';
+          a.appendChild(dot); a.appendChild(l); a.appendChild(t); a.appendChild(g);
+          li.appendChild(a); ul.appendChild(li);
+        });
+      }
+      function renderDash() {
+        var C = cloud(), levels = window.SPECTRIX_LEVELS || [], done = C.completed();
+        var name = C.displayName;
+        $('d-name').textContent = name;
+        $('d-email').textContent = C.user.email || '';
+        var av = $('d-avatar'); av.textContent = '';
+        if (C.avatarUrl) { var img = document.createElement('img'); img.src = C.avatarUrl; img.alt = ''; img.referrerPolicy = 'no-referrer'; av.appendChild(img); }
+        else av.textContent = (name.charAt(0) || 'U').toUpperCase();
+
+        var analog = levels.filter(function (l) { return l.track === 'analog'; });
+        var digital = levels.filter(function (l) { return l.track === 'digital'; });
+        function n(arr) { return arr.filter(function (l) { return done[l.id]; }).length; }
+        var total = levels.length, count = n(levels), pct = pctOf(count, total);
+        $('d-ring').style.setProperty('--p', pct);
+        $('d-pct').textContent = pct + '%';
+        $('d-count').textContent = count + ' of ' + total + ' labs completed';
+        $('d-a-n').textContent = n(analog) + ' / ' + analog.length;
+        $('d-d-n').textContent = n(digital) + ' / ' + digital.length;
+        $('d-a-bar').style.width = pctOf(n(analog), analog.length) + '%';
+        $('d-d-bar').style.width = pctOf(n(digital), digital.length) + '%';
+        renderList($('d-list-analog'), analog, done);
+        renderList($('d-list-digital'), digital, done);
+        var next = levels.filter(function (l) { return !done[l.id]; })[0];
+        var cont = $('d-continue');
+        if (next) { cont.href = next.path; cont.textContent = (count ? 'Continue: ' : 'Start: ') + next.track.charAt(0).toUpperCase() + next.track.slice(1) + ' ' + next.level; }
+        else { cont.href = '/'; cont.textContent = 'All labs complete \u2014 well done!'; }
+      }
+
+      function render() {
+        var C = cloud();
+        if (!C || !C.configured) return;
+        if (recovery && C.user) return show('st-recovery');
+        if (C.user) { renderDash(); show('st-dash'); }
+        else show('st-auth');
+      }
+
+      $('btn-signout').addEventListener('click', function () {
+        cloud().signOut().then(function () { render(); });
+      });
+      $('btn-reset').addEventListener('click', function () {
+        if (!confirm('Reset all your saved progress? This cannot be undone.')) return;
+        cloud().resetProgress().then(function (r) {
+          msg($('d-msg'), r.error ? r.error : 'Your progress has been reset.', r.error ? 'err' : 'ok');
+        });
+      });
+
+      window.addEventListener('spectrix:config', function (e) { if (!e.detail.configured) show('st-off'); });
+      window.addEventListener('spectrix:auth', render);
+      window.addEventListener('spectrix:progress-synced', function () { if (cloud() && cloud().user) render(); });
+      window.addEventListener('spectrix:recovery', function () { recovery = true; render(); });
+    })();
+    </script>
+    <script src="/spectrix-cloud-loader.js"></script>
+
+    <footer class="hub-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> SPECTRIX Engineering Labs. All rights reserved.</p>
+        <p class="legal-links"><a href="/terms.html">Terms &amp; Conditions</a> &middot; <a href="/privacy.html">Privacy Policy</a></p>
+        <p class="tagline">Beyond Circuits. Beyond Limits.</p>
+      </div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>

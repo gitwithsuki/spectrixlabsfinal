@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html data-theme="dark" data-sx-id="digital-1a" lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 1A · Basic Logic Gates | SPECTRIX</title>
+<style>
+:root{--bg:#081225;--panel:#101f38;--panel2:#142744;--text:#eaf3ff;--muted:#9db1cc;--line:#263d5c;--cyan:#35d5f2;--blue:#538bff;--purple:#a78bfa;--green:#52dfad;--yellow:#ffd166;--danger:#ff7185;--shadow:0 16px 40px #0004}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#122d50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1a3152;color:var(--text);border-radius:10px;padding:9px 13px}button:hover{border-color:var(--cyan);transform:translateY(-1px)}button.primary{background:linear-gradient(110deg,#237de8,#18b9d4);border:0;color:white;font-weight:700}button.ghost{background:transparent}.wrap{max-width:1440px;margin:auto;padding:0 22px}.top{position:sticky;top:0;z-index:20;background:#081225eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:1px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));display:grid;place-items:center;color:#071426;font-weight:1000}.navlinks{display:flex;gap:5px;flex-wrap:wrap}.navlinks button{border:0;background:transparent;color:var(--muted);padding:9px 11px}.navlinks button.active,.navlinks button:hover{color:var(--cyan);background:#18304d}.right{display:flex;gap:8px;align-items:center}.hamb{display:none}.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.04;margin:12px 0}.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#a78bfa);-webkit-background-clip:text;color:transparent}.lead{font-size:18px;color:var(--muted);max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.heroart{height:300px;border:1px solid #315273;border-radius:25px;background:linear-gradient(145deg,#112847,#09172c);position:relative;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}.chip{width:150px;height:150px;border:2px solid var(--cyan);border-radius:24px;display:grid;place-items:center;box-shadow:0 0 35px #35d5f255,inset 0 0 30px #35d5f222;color:var(--cyan);font-size:28px;font-weight:900;transform:rotate(-8deg);text-align:center}.trace{position:absolute;border:1px solid #35d5f255;border-radius:50%;width:270px;height:270px}.trace.t2{width:390px;height:390px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 34px}.stat,.card,.panel{background:linear-gradient(145deg,var(--panel),#0d1a30);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat strong{font-size:25px;display:block}.stat span{color:var(--muted);font-size:13px}.section{padding:25px 0 40px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.sectionhead h2{font-size:27px;margin:4px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:20px}.card h3{margin:8px 0}.card p{color:var(--muted);margin:6px 0 15px}.iconbox{width:42px;height:42px;border-radius:12px;background:#173c5b;color:var(--cyan);display:grid;place-items:center;font-size:21px}.tag{display:inline-block;border:1px solid #31506e;color:#a8dff2;border-radius:30px;padding:3px 9px;font-size:11px;margin:3px}.page{display:none;padding:30px 0 70px}.page.active{display:block}.pagehead{margin:8px 0 24px}.pagehead h1{font-size:34px;margin:3px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.panel{padding:20px;margin-bottom:16px}.panel h3{margin:0 0 12px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input,select{background:#09172b;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);width:100%}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.wave{width:100%;height:270px;background:#071326;border:1px solid #28405f;border-radius:12px}.small{font-size:12px;color:var(--muted)}.result{background:#0a1a2f;border:1px solid #28405f;padding:12px;border-radius:10px;margin-top:10px}.topic{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden;background:#0d1b31}.topic summary{padding:14px 16px;cursor:pointer;font-weight:700}.topicbody{padding:0 16px 16px;color:var(--muted)}.material{display:inline-block;margin:5px 8px 5px 0;padding:7px 10px;border-radius:8px;background:#182b47;color:#dbeaff;font-size:13px}.workspace{background:#071326;border:1px solid #294766;border-radius:14px;min-height:340px;position:relative;overflow:hidden;padding:18px;background-image:radial-gradient(#2c4966 1px,transparent 1px);background-size:18px 18px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.qoption{display:block;width:100%;text-align:left;margin:8px 0;background:#0c1d34}.qoption.selected{border-color:var(--cyan);background:#143b56}.correct{color:var(--green)}.wrong{color:var(--danger)}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.mobilemenu{display:none}.hide{display:none!important}
+@media(max-width:900px){.navlinks{display:none}.hamb{display:inline-block}.hero{grid-template-columns:1fr;padding-top:40px}.heroart{height:220px}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.mobilemenu.show{display:grid;grid-template-columns:repeat(2,1fr);padding:8px 0 15px}.mobilemenu button{text-align:left}}
+@media(max-width:560px){.wrap{padding:0 14px}.brand{font-size:17px}.hero h1{font-size:40px}.grid,.three{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.sectionhead{align-items:start;flex-direction:column}.pagehead h1{font-size:28px}.heroart{height:190px}.right .themeText{display:none}}
+
+a.btn{display:inline-block;text-decoration:none;color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;background:linear-gradient(110deg,#237de8,#18b9d4)}
+a.btn:hover{filter:brightness(1.12)}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.gtabs button.on{background:linear-gradient(110deg,#237de8,#18b9d4);border:0;color:#fff;font-weight:700}
+.sim{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+#stage svg{width:100%;height:auto;display:block;border-radius:12px;user-select:none;-webkit-user-select:none}
+.sw{cursor:pointer;touch-action:none;outline:none}.sw:focus-visible rect.hit{stroke:#ffd166;stroke-width:3}
+.side svg{width:100%;height:110px;background:#071326;border:1px solid #28405f;border-radius:10px}
+.expr{font-family:ui-monospace,Consolas,monospace;color:var(--yellow);font-size:18px;margin:4px 0;word-break:break-word}
+table.tt{width:100%;border-collapse:collapse;text-align:center}
+.tt th,.tt td{padding:7px;border-bottom:1px solid var(--line)}.tt th{color:var(--muted)}
+.tt tr.on td{background:#0f3d4a;color:var(--green);font-weight:800}
+.status{margin-top:12px;padding:12px;border-radius:10px;background:#0a1a2f;border:1px solid #28405f}.status.hi{background:#10382d;border-color:#277454}
+.flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:2 12;stroke-linecap:round;fill:none;opacity:.9;animation:fl .6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.gcard svg{width:100%;height:84px;background:#071326;border-radius:10px;margin-bottom:10px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px}
+ul.k{padding-left:20px;color:var(--muted)}ul.k li{margin:5px 0}
+@media(max-width:900px){.sim,.dl{grid-template-columns:1fr}}
+
+/* Shared Level 1C/1D lesson & summary extensions */
+.stepbox{border-left:3px solid var(--cyan);padding:8px 12px;background:#0a1a2f;border-radius:0 10px 10px 0;margin:8px 0}
+.lesson-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.lesson-grid{grid-template-columns:1fr}}
+.badge-pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#143652;color:var(--cyan);border:1px solid #2b5a7d}
+@media print{.top,.footer,.gtabs,.actions,.lesson-nav,.ctl,.toolbar{display:none!important}.page{display:block!important}body{background:#fff;color:#000}.panel,.card{background:#fff;color:#000;border-color:#ccc;box-shadow:none}}
+</style>
+<style data-sx-injected>.top{display:none!important}</style>
+<link rel="stylesheet" href="/spectrix-tokens.css" data-sx-injected>
+<link rel="stylesheet" href="/spectrix-shell.css" data-sx-injected>
+<style id="sx-skin">
+html[data-theme]{--bg:var(--sx-bg);--panel:var(--sx-bg-raised);--panel2:var(--sx-midnight-700);--text:var(--sx-heading);--muted:var(--sx-text-muted);--line:var(--sx-border);--cyan:var(--sx-amber-400);--pri:#b45309}
+html[data-theme=light]{--panel2:#e2e8f0;--cyan:#b45309;--blue:#2563eb;--purple:#7c3aed;--green:#15803d;--yellow:#a16207;--danger:#dc2626;--shadow:0 10px 28px #0f172a1a}
+body{font-family:var(--sx-font-sans)}
+h1,h2,h3{font-family:var(--sx-font-display)}
+:where(html[data-theme=light]) body{background:var(--bg)}
+:where(html[data-theme=light]) button{background:#e2e8f0}
+:where(html[data-theme=light]) .stat,:where(html[data-theme=light]) .card,:where(html[data-theme=light]) .panel{background:var(--panel)}
+:where(html[data-theme=light]) .iconbox,:where(html[data-theme=light]) .qoption.selected{background:#cffafe}
+:where(html[data-theme=light]) input,:where(html[data-theme=light]) select,:where(html[data-theme=light]) .topic,:where(html[data-theme=light]) .qoption{background:#fff}
+:where(html[data-theme=light]) .result,:where(html[data-theme=light]) .status,:where(html[data-theme=light]) .stepbox{background:#f1f5f9;border-color:var(--line)}
+:where(html[data-theme=light]) .material,:where(html[data-theme=light]) .navlinks button.active,:where(html[data-theme=light]) .navlinks button:hover{background:#e2e8f0}
+:where(html[data-theme=light]) .gradient{background:linear-gradient(90deg,#0b1220,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text}
+:where(html[data-theme=light]) .tt tr.on td{background:#dcfce7}
+:where(html[data-theme=light]) .workspace,:where(html[data-theme=light]) .heroart{color:#eaf3ff}
+/* v2: Analog-style contrast — amber UI accent, bordered panels, cyan diagrams kept */
+html[data-theme] .hero{background:linear-gradient(135deg,var(--sx-midnight-800),var(--sx-midnight-950));border:1px solid var(--sx-border);border-radius:var(--sx-radius-xl,22px);padding:36px;margin:24px 0}
+html[data-theme=light] .hero{background:linear-gradient(135deg,#ffffff,#eef2f7)}
+html[data-theme] .eyebrow{color:var(--sx-amber-300);font-family:var(--sx-font-mono);letter-spacing:.3em}
+html[data-theme=light] .eyebrow{color:#92400e}
+html[data-theme] .gradient{background:linear-gradient(90deg,var(--sx-heading),var(--sx-amber-300) 55%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=light] .gradient{background:linear-gradient(90deg,#0b1220,#b45309 60%,#c2410c);-webkit-background-clip:text;background-clip:text}
+html[data-theme=dark] button{background:var(--sx-midnight-700);border-color:rgba(255,255,255,.18)}
+html[data-theme] button.primary,html[data-theme] .gtabs button.on{background:linear-gradient(135deg,#d97706,#b45309);border:1px solid var(--sx-amber-400);color:#fff;font-weight:700}
+html[data-theme] .navlinks button.active,html[data-theme] .navlinks button:hover{color:var(--cyan);background:rgba(251,191,36,.12)}
+html[data-theme] .stat,html[data-theme] .card,html[data-theme] .panel,html[data-theme] .gcard{background:var(--panel);border:1px solid var(--line)}
+html[data-theme] .stat:hover,html[data-theme] .card:hover,html[data-theme] .gcard:hover{border-color:rgba(251,191,36,.55)}
+html[data-theme] .stat strong{color:var(--cyan);font-family:var(--sx-font-mono)}
+html[data-theme] .iconbox{background:rgba(251,191,36,.14);color:var(--cyan)}
+html[data-theme] .badge-pill{background:rgba(251,191,36,.12);color:var(--cyan);border-color:rgba(251,191,36,.4)}
+html[data-theme] .qoption.selected{background:rgba(251,191,36,.12)}
+html[data-theme=light] .qoption.selected,html[data-theme=light] .iconbox{background:#fef3c7}
+html[data-theme] .stepbox{background:rgba(251,191,36,.07)}
+html[data-theme=light] .stepbox{background:#fffbeb}
+html[data-theme] .chip{box-shadow:0 0 35px rgba(251,191,36,.3)}
+html[data-theme] .trace{border-color:rgba(251,191,36,.25)}
+@media (max-width:640px){html[data-theme] .hero{padding:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sx-shell" data-track="digital" data-sx-injected>
+  <header class="sx-header">
+    <div class="sx-header-inner">
+      <a class="sx-logo" href="/" aria-label="SPECTRIX home">
+        <span class="sx-logo-mark" aria-hidden="true"><img src="/spectrix-logo.svg" alt="" width="22" height="30"/></span>
+        <span class="sx-logo-text">SPECTRI<b>X</b></span>
+      </a>
+      <nav class="sx-header-nav" aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/analog/">Analog</a>
+        <a href="/digital/">Digital</a>
+        <a href="/" class="sx-nav-cta">Main Site</a>
+      </nav>
+    </div>
+  </header>
+  <div class="sx-bar">
+    <div class="sx-bar-inner">
+      <nav class="sx-breadcrumb" aria-label="Breadcrumb">
+        <a href="/digital/">Digital</a>
+        <span class="sx-crumb-sep" aria-hidden="true">&rsaquo;</span>
+        <span class="sx-crumb-current">Level 1A &mdash; Basic Logic Gates</span>
+      </nav>
+      <div class="sx-bar-actions">
+        <label class="sx-visually-hidden" for="sx-level-select">Jump to level</label>
+        <select id="sx-level-select" class="sx-select sx-level-select"></select>
+        <button type="button" class="sx-btn sx-complete" aria-pressed="false">Mark complete</button>
+        <button type="button" class="sx-btn sx-icon-btn sx-theme-toggle" aria-label="Switch theme">
+          <svg class="sx-theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand"><div class="logo">S</div>SPECTRIX</div>
+    <nav class="navlinks" id="navlinks"></nav>
+    <div class="right">
+      <button class="ghost" id="themeBtn" title="Toggle theme">☼ <span class="themeText">Theme</span></button>
+      <button class="hamb" id="hamb">☰</button>
+    </div>
+  </div>
+  <div class="wrap mobilemenu" id="mobilemenu"></div>
+</header>
+
+<main class="wrap">
+  <!-- HOME PAGE -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Digital Electronics · Level 1a</div>
+        <h1>Basic <span class="gradient">Logic Gates.</span></h1>
+        <p class="lead">Press real-feeling push buttons on a virtual breadboard and watch a red LED answer. Learn AND, OR, NOT, NAND, NOR and Buffer by building each one.</p>
+        <div class="actions">
+          <button class="primary" onclick="showPage('learn')">Start Step-by-Step Lessons →</button>
+          <button onclick="showPage('lab')">Open the Gate Lab</button>
+          <button onclick="showPage('study')">Study Material (PDF)</button>
+        </div>
+      </div>
+      <div class="heroart">
+        <div class="trace"></div>
+        <div class="trace t2"></div>
+        <div class="chip">DIGITAL<br>1a</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>Logic gates</span></div>
+      <div class="stat"><strong>0</strong><span>ICs needed, only push buttons</span></div>
+      <div class="stat"><strong>Live</strong><span>Truth table and LED</span></div>
+      <div class="stat"><strong>PDF</strong><span>Downloadable study guide</span></div>
+    </div>
+
+    <div class="sectionhead">
+      <div><div class="eyebrow">Pick a gate</div><h2>Six gates, six circuits</h2></div>
+    </div>
+    <div class="grid" id="gatecards"></div>
+
+    <div class="sectionhead" style="margin-top:34px">
+      <div><div class="eyebrow">Before you start</div><h2>How the simulation works</h2></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>Inputs and output</h3>
+        <ul class="k">
+          <li><b>Hold a push button</b> with the mouse, finger or keyboard (keys <b>A</b> and <b>B</b>). Pressed = input <b>1</b>, released = <b>0</b>.</li>
+          <li>The <b>red LED</b> is the output. Lit = <b>1</b>, off = <b>0</b>.</li>
+          <li>Use <b>Latch mode</b> if you want a button to stay pressed after you let go.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Two kinds of push button</h3>
+        <ul class="k">
+          <li><b>NO (normally open, blue cap):</b> conducts only while pressed.</li>
+          <li><b>NC (normally closed, orange cap):</b> conducts at rest and opens while pressed.</li>
+          <li>Series wiring behaves like AND, parallel wiring like OR. NC buttons invert the result.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="eyebrow">Brief Summary</div>
+      <h3 style="margin-top:4px">Level 1a at a Glance</h3>
+      <p class="muted" style="margin-bottom:8px">Digital 1a introduces binary logic (0 = OFF / LOW, 1 = ON / HIGH) using intuitive push-button switches before moving to transistors (Level 1b) and Boolean algebra / K-maps (Levels 1c &amp; 1d).</p>
+      <div class="three">
+        <div class="result" style="margin-top:0"><b>Series = AND / NOR</b><br><span class="small">Two NO buttons in series make AND; two NC buttons in series make NOR.</span></div>
+        <div class="result" style="margin-top:0"><b>Parallel = OR / NAND</b><br><span class="small">Two NO buttons in parallel make OR; two NC buttons in parallel make NAND.</span></div>
+        <div class="result" style="margin-top:0"><b>Single Switch = Buffer / NOT</b><br><span class="small">One NO button copies the input (Buffer); one NC button inverts it (NOT).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING SECTION -->
+  <section id="learn" class="page">
+    <div class="pagehead">
+      <div class="eyebrow">Step-by-Step Learning Mode</div>
+      <h1>Basic Logic Gate Lessons</h1>
+      <p class="muted">Beginner-friendly guided lessons introducing digital signals, push-button switches, and all six basic logic gates.</p>
+    </div>
+    <div class="gtabs" id="ltabs"></div>
+    <div class="lesson-nav">
+      <button id="prevLesson">← Previous Lesson</button>
+      <span class="badge-pill" id="lessonProgress">Lesson 1 of 6</span>
+      <button class="primary" id="nextLesson">Next Lesson →</button>
+    </div>
+    <div id="lessonBody"></div>
+    <div class="lesson-nav" style="margin-top:16px">
+      <button onclick="moveLesson(-1)">← Previous Lesson</button>
+      <button class="primary" onclick="moveLesson(1)">Next Lesson →</button>
+    </div>
+  </section>
+
+  <!-- CIRCUIT SIMULATION LAB -->
+  <section id="lab" class="page">
+    <div class="pagehead">
+      <div class="eyebrow">Simulation lab</div>
+      <h1>Logic Gate Breadboard</h1>
+      <p class="muted">Choose a gate, then press and hold the push buttons. Follow the animated current through the wires to the LED.</p>
+    </div>
+    <div class="gtabs" id="gtabs" role="tablist" aria-label="Choose a logic gate"></div>
+    <div class="sim">
+      <div class="panel">
+        <div id="stage"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="ctl">
+          <button id="latch">Mode: press and hold</button>
+          <button id="rel">Release all buttons</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h3 id="gname"></h3>
+          <div class="expr" id="gexpr"></div>
+          <p class="muted" id="gdesc"></p>
+          <p id="gcirc"></p>
+        </div>
+        <div class="panel">
+          <h3>Gate symbol</h3>
+          <svg id="sch" viewBox="-14 0 170 70" role="img" aria-label="Gate symbol"></svg>
+        </div>
+        <div class="panel">
+          <h3>Truth table</h3>
+          <table class="tt" id="tt"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY MATERIAL -->
+  <section id="study" class="page">
+    <div class="pagehead">
+      <div class="eyebrow">Study material</div>
+      <h1>Digital 1a Study Guide &amp; Brief Summary</h1>
+      <p class="muted">A 7-page guide covering digital signals, all six gates, truth tables, push-button circuits and practice questions with answers.</p>
+    </div>
+    <div class="dl">
+      <div class="panel">
+        <h3>Download or Print the Study Guide</h3>
+        <p class="muted">Free to read offline or print. Works on phones, tablets and computers.</p>
+        <div class="actions">
+          <button class="primary" id="prevBtn">▣ Preview study material here</button>
+          <a class="btn" id="downloadPdf" href="#" download="Digital_1A_Study_Material.pdf">⬇ Download PDF</a>
+          <button id="openPdfBtn">↗ Open PDF in new tab</button>
+          <button onclick="window.print()">🖨 Print / Save Summary</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>What is inside</h3>
+        <ul class="k">
+          <li>Digital signals, logic levels and truth tables</li>
+          <li>Symbol, rule and truth table for each gate</li>
+          <li>The push-button circuit for each gate</li>
+          <li>Breadboard build steps, tips and common mistakes</li>
+          <li>Eight practice questions with answers, and a glossary</li>
+        </ul>
+      </div>
+    </div>
+    <div id="prevBox"></div>
+
+    <div class="two" style="margin-top:18px">
+      <div class="panel">
+        <h3>Brief Summary: All Six Gates</h3>
+        <table class="tt" style="text-align:left">
+          <tr><th>Gate</th><th>Expression</th><th>Switch Wiring</th><th>Rule</th></tr>
+          <tr><td>AND</td><td><code>Y = A · B</code></td><td>2 NO in series</td><td>1 only if all inputs are 1</td></tr>
+          <tr><td>OR</td><td><code>Y = A + B</code></td><td>2 NO in parallel</td><td>1 if at least one input is 1</td></tr>
+          <tr><td>NOT</td><td><code>Y = A′</code></td><td>1 NC button</td><td>Always opposite of input</td></tr>
+          <tr><td>NAND</td><td><code>Y = (A · B)′</code></td><td>2 NC in parallel</td><td>0 only when all inputs are 1</td></tr>
+          <tr><td>NOR</td><td><code>Y = (A + B)′</code></td><td>2 NC in series</td><td>1 only when all inputs are 0</td></tr>
+          <tr><td>Buffer</td><td><code>Y = A</code></td><td>1 NO button</td><td>Output copies input</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Key Breadboard &amp; Logic Rules</h3>
+        <ul class="k">
+          <li><b>Power Rail Safety:</b> Always place a <b>220 Ω</b> current-limiting resistor in series with the red LED so 5 V never burns it out.</li>
+          <li><b>NO vs NC:</b> Blue-cap <b>NO</b> buttons conduct when pressed (active-HIGH path); orange-cap <b>NC</b> buttons conduct at rest and break when pressed.</li>
+          <li><b>Universal Gates:</b> NAND and NOR are introduced here using NC push buttons and explored deeply in Digital 1d.</li>
+          <li><b>Series vs Parallel:</b> Series switches enforce "both must close" (AND logic); parallel switches allow "either can close" (OR logic).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">SPECTRIX · Digital Electronics · Level 1a <span style="float:right">Built for curious engineers ⚡</span></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* ---------------- NAVIGATION & THEME (Aligned with 1C/1D) ---------------- */
+const navItems=[['home','Digital 1a'],['learn','Lessons'],['lab','Circuit Lab'],['study','Study Material']];
+const nav=$('navlinks'),mobile=$('mobilemenu');
+function mk(label,fn,id){const b=document.createElement('button');b.textContent=label;b.onclick=fn;if(id)b.dataset.page=id;return b}
+[['Main site',()=>location.href='/']].forEach(([l,f])=>{nav.appendChild(mk(l,f));mobile.appendChild(mk(l,f))});
+navItems.forEach(([id,l])=>{nav.appendChild(mk(l,()=>showPage(id),id));mobile.appendChild(mk(l,()=>{showPage(id);mobile.classList.remove('show')}))});
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(id==='study' && !$('prevBox').querySelector('iframe')) showStudyPreview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('hamb').onclick=()=>mobile.classList.toggle('show');
+let light=false;
+$('themeBtn').onclick=()=>{
+  light=!light;
+  const s=document.body.style;
+  [['--bg',light?'#edf4fb':'#081225'],['--panel',light?'#fff':'#101f38'],['--panel2',light?'#e3edf8':'#142744'],['--text',light?'#10233d':'#eaf3ff'],['--muted',light?'#51667f':'#9db1cc'],['--line',light?'#c3d3e6':'#263d5c']].forEach(([k,v])=>s.setProperty(k,v));
+};
+// The original PDF is embedded below, so this HTML works as a single file.
+const STUDY_PDF_DATA = 'data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIgL0Y0IDcgMCBSIC9GNSA4IDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgMTcgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTYgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxNiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL1RpbWVzLVJvbWFuIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0Jhc2VGb250IC9Db3VyaWVyLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0Y1IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKOSAwIG9iago8PAovQ29udGVudHMgMTkgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTYgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9Db250ZW50cyAyMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxNiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0NvbnRlbnRzIDIxIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE2IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxMiAwIG9iago8PAovQ29udGVudHMgMjIgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTYgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9Db250ZW50cyAyMyAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxNiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTQgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxNiAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjE1IDAgb2JqCjw8Ci9BdXRob3IgKEVMRUNUUk9WRVJTRSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxMjA4NTMxOCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxMjA4NTMxOCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoRGlnaXRhbCAxYTogQmFzaWMgTG9naWMgR2F0ZXMgLSBTdHVkeSBNYXRlcmlhbCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxNiAwIG9iago8PAovQ291bnQgNyAvS2lkcyBbIDQgMCBSIDYgMCBSIDkgMCBSIDEwIDAgUiAxMSAwIFIgMTIgMCBSIDEzIDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTcgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTA5OQo+PgpzdHJlYW0KR2IhI1o5bEsmTSdZTzxFYmdAalo8UmVNTzxdPW9DMFRwPFNmVjFWYFBYTzldYiojK2FsUFNpSG1pc0VwOHA2MSRrVHIsMEstMCpCMmZDXCUkbmNzckkyNzA7UkdsMW4obXAocCF1PGlzWjhHXDlYSWk6WWNuO2hnZi5ZSlwtXSR0Il9bMWJfSl9IUltYP1NfKFMxKyYuInRzdW8rOjk8J0hkI1JXZV4pcS9fcm9TMVZcU1xbRSRyLSNqVjhYNEowaWdRXnEvNElvMmpjVUk9cGtvWjYrQjhRXWk7LmtXSj4sYWhSR0whI3JXQTQ8JVVfXUgwXDBWRz8sPiQpS2NdcHRaQk5pOyE4KmtGKEIsV1EtMlQwT1FIL2hvTF8uT00rNjhLa0smaycyXWc8RGc7XTdia2NJbixBODEmNmtBJ1NkMCQkOjZuXHA3MmJpNFRZbz4lMzJwbkJEW1ZxKWUtVDpOcD9FWlUjaik+RVwmSi1UQC1yRTtOJjx1VnMmSGxfdEN1P0pFPT9hLHVILD8tcy5uUGdcTkMjOCtaRUFvMCs3UmJYaCNcK0okZiFzV29XWjcxTEleakZgM1MtNktOZDpeZ0RzSkpbQ1pKOV1dRkRiWywjbGdvXjRYK2c6IXRYODYnYztlTW9FLCQ9NHRHQTYiNF4zLSQ8aVI1XEJ1PU9EKzlhO1hHQGN0WGtCRUIyYGxLSmgpSCNzOyksZF90Z14uT2xccSRsYyZvLlg3X2RmXmVnWE5qZ3BNVVQ+cUVKdWVhXyZJKXQxIjtfJzUtcEdMQFs5T1ppaFgwWDpgcitEQjFVaGpzK0JVPC1kOUZcMjIvRyRaWT5Rc10yNlk8VVhLNS9JblEhclNlKGg/cG0tK15aTSRgRmRuVkhaLlBPPEE2JlQlV0Y1WjZVbS1xcDksR3VIOy5CVSclLUJVXlRvWj4kOE8yOG1bKCQqQGJwVjomZksvaDpkOihWSkNvZyI+JlZqVTYqRThWUkZEP0VpSHNWakxAOVxucGdlNilzPipCaDVeRC9ATkBGWz5bLSlDZWleNlJgWyglOUUmRS8/IjpSWlJ1azJEXiJedDVrIz1jYjlGPicyUCxZcFRTI2ooXiFLJVxxLy1NUCtnLiJdKzpoYC5SOCw8LUtmM0I3QloidHJcZ2RyZ2NVMkhsOiNiblNGOk1iVDJGSHJxPWh0LC5NazI8dElDUzw0TDFTUExOWC4hMy0pTHA7XlluQUFdUnVuVnMmPl5jcUE6cVA9ImFcX1piUlgrY1NRal1TRFg9M2FxQFc9SylrS281THNPSChpRD8pZDxfN2cqP0dJTzo+RFQ8LTpIKzJNYDlNViNSYmRyZWc5WjwmLD9pOlNRWXE5YUMnYTddVExZX1k0OD8vTl5MWlg+M1w7b1JUc0wyOkNyU3UtQ0g6MTddInNFIiptKlMyXW4nODhnQk5WaTU/SDEvcSN+PmVuZHN0cmVhbQplbmRvYmoKMTggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTQ1Mgo+PgpzdHJlYW0KR2F1YFM+QjpdQSdSb2VbMzAwa2YyZ1ljamlzL3ExT3I0SSVCOkhSLzc0XEw+Q0tGXzNDVmlicEkja1dOSzM5IloxK0NGVD1AbCRHSSxCLSNwOyJZVkIwWGlSaSRPJExwRSJRQyxZUlZuLVxRIjNqNWNxYDUnLyFcaSZaPiNKMzA4VGBuKDNcLW5tPDkvJG4nNC9QISZaTzhQK0ZybTF0ZzMvZiQmVEpySSREaix0MGZDP2JGMHUuLHJHQVA1VGlTXWkqaUomYkhfRjFLcG8pbUI+XW4+QVY4OklOWUJlPVwnS0QsNGtiRmNuNksibEJkY1xwcE5tKzhCS0BiMkw7WiVqTF9aSyRbaihTTGU3KHFIQ2IzPCReUUw7Uik0XC5CUFRuKmJcbzdLcyJRQGFqcT1lcCMpNjNUN1UscmVCbUVxcV1tMmdBQ1VzJCNDO15BOlU3Tj5kdE80TmVeQysmY1JjRlomZT5MclpJLl5GOyZ1UFljKXRAUjdwOE5AM2Fpc0pkcDFFJjM4WCJoP1pzM0pFYWoubzk8V0Y/VTlyR183K2pqb2RtVTJkJXN0cSQ8aHJoX2hNQVdjdVxeVztuc3Q+RFM/Ji8/azQ8KlBNKkVvJzdYcURKKT8jLSwhbUMvIVFjLlVoJUssM2ljWCxLbl5FOFNJQCpiK1RPaXUiKk9saGU7Ly5SXCssW0pJV0E9NFVOaGg/KyxwdWtlSG5Ia2w5PyZoP1Y4c2NoUzI2OVgmNTFBJGhfa0hhY3RmQCEsPlQhaDFoRmdJLk1eLS4yNSJgIiwnXFwzMzo2NkRRaExHKzQ1WyJOQUclRTxoUlljY11Ib1NxLDVXVVo0IV1scjUnN0VsWEhIVlcoMSohaSw0bWwhK1glTGklRWpsKEtjRiRTWTBmN1dtYV5TT1VmYGpxWmJQIyImYmUuZT4tYUtIRjBSR14mUWxALUY5L10uZT5YcFNWJnVcQyZtMU1xRiJZbGc5MFtqJUVuX3EoZysjaCc7Y24vSUI0RWY8K0hbc15WXj9Ja00mOixgaTA8OmZeREUlX1gyRXNtNz9QPmBpUWI+MCVhITlUWScuJW9SQmZ1RkVqXDwwLlo9YWRFU3I5Ojc1ZWQ9ZDI4KlZUSGA5RUNURiwuSElcPTYoWCUpalptc2IxTTVrQGs6OkgqI04lJVYwI0A2clZXXl9qVGVkYSEmMiNhPlo8ciQsU0wxIiZBPkRGJThaSUBkZzdQXmAlSzd0S2VbPVVmNUphYURGOUMtbSsoLixKO2NIcjU5bGZqdD5iNjlQYW00OydzU2lwJkwnTWZzND4pRUJgPF9MbkVFZTdVQmhgaz86JFFdIlFZcWRyXjFvRE9JVlJga3EtKU1hZ1duM1g4V0A0VTtgdVBSWVVbRCJwMWdWIzhtMlRUNU9GTkdcVjdnYnJEWF11OzxVXWpMO1A4cD5Xaj0nUSI7bGBLO1FbNDhCVDgxcFRGVmNJRls/biI3TipoXWQqJ1FRUTpXblYuNFBhJVNBOHUkRk0kJCRJdGhpQThgTFkyJyVKYFRoZlt1IVJJN3FuMjgnTmg9PiFDYyRidVhGV1ZxKExjJVhASWEycFtfMXJtVHBTXmdHUSszZHU4UiJhMERbQW50SGMnaShbV0toWjcvbis3NUZgW2dtbHFGckRhUDxBPzlFZSVQPnVfMXVCW3NqZmI4bjlNPFxtc04hTzBIcm1Ca1tHNjcmWltgLWpgWkxuKD9OcEtrW0BAJ0BnSVYmT2RuOCppTC1TMz5PK3FbaU1KNm1DdV4rMSJZR01jNi82YUwzaFoyUy1yY20lTHVLMzZdNFs0K0ZRTV1yPVouXTQhVFtvUj06TCdNTkZcSlJKYCEidDhmakIyNyg+Ujo1OkUpZDIsal00MCs5W2QkJU0mUlstJGwwUkFPcixEMGIhT1ZSQX4+ZW5kc3RyZWFtCmVuZG9iagoxOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNjE1Cj4+CnN0cmVhbQpHYiIvJ0QvXC9lJkg7KilFP0YiUUFiZE8tO0xzN1Apbi9vXSxbImpqLiRmOVhBXUBhdTk6ZEVUJGE6X2YsOi1LdSxNUyo8KClSZiswZU10a2deQjEwSGQlJCJTKFosLCFBS3RYUytkPS5MV01cNUxIJHV1S15pU0xjJE1rNCJcTyRJSi5mZT9uWUxiLEA6IyY/TiZbbCJWK1knY3FbQnUpS10+Kkc5R1Q8JT9dTyM8RFFlTzFoZ1FJR3F1Xm1NYyhaRDxKSF10IyddYCpzUWcib0M1NlFcYz9idGVSOVs1K1QyVFVnaGA4ZlVuMm8vMT9CXlBTOTppQzt1QVZ0TFduUV9FU2JJQzZFLEZDYW5SM1NeIiFUQW8uY2VJdUJKaSo3QGhLKik9I20uVEApK2p0bjx1M1BYNCdQPSxfMDtZVi5INCInPl07RDlORkhYaDkvU1dtZS08QWxEOUhtK0RSa0k8U1FDTWFxWjVtM3EhXG1xXigsVmgqVHM6XWtmdGYscFpzKzZCIzsxbUI0JTAqNGInT3MhRF8mMyJaUi1NKG1LZFhJUnFmL2krSF4rRS9cM2gobks/KTRdUi0vKz82Qi9nYlc7SHBpSSxXImlpbkNjSFRJRDw6VEtQR15TTGc3cjtuSURbJjVFVldkaFZVNz5bRzdhQl9HajB1Q14kWiMzRWE1NXVcYFIjMm9oVlpYQFtxUFhjRUo+ZFxwRGFgN24jaE0yTypkWkY8KUZgRDFTISQ4SihBLzsmUS0yNktfVT9tWipzSlZvaiEnQ2ltUkFfOiF1JVpNc2BcSihaYy5jZyg8azlTKHJaJSdlbXM1UzRCIXUmbFk9cVcpaERXVU1fZysqUSNAbjYjLlJlT2tTP29NJV8xbzoiJEwhRkg5LkotdSFLWS83cl1yYiExV2g7MldzITstSmddLD4mS0FEM1MpcUFlM1RiQmRJckhlJixXaEdeSls7LitKSXBPZCpELis3XGdjSkBKUihMZFZxZzU1bSZXJDhcKSM7bSE4Yz1QKjpiZDpCT2k8aU8jUEMhQ1FsZG1nSmRkMSlqcUhVNzJISm9vXVNkYi0vV1wlTnA+YmxaYi1lY1BIQyJqJSYzIWgwUi1fV0lQc09FKW04V2ErQ0NwaVNTTE1xMmU5Z0BRST5XaU9tKUQ/NTs/YycnKFw2KWtcaGVkXC0rMVlBTF5kUFROQCFyREBzVlhsb0JQSUwkIUlZKVZgMFxZOWkyIS8yckQ7KDtyOWk4JGovNUJjOzgvUmY+LSZ1UF8/bVNbMTFoQClNXCNXVUVYMHNRImpjMUtYanIyWkpaITgiVGpUcUoqbkg1bFUzZTlvNUpLRyk5Z2pwIl9cMmY8RSRSWzFnbzAhNXU2VEppbGwmU1lXV00mPV5vP3EuR1NFSC0salQhSVNUPjFCMi5aLSc2MFpxNzQ8LTNrKVNUWnVhVXRHZz9JdDJXdEpbbF8rPy9OP1xmWHNUbTshUStGOVRxbCJLcTthKTNackw3NzksXGYlQzIiT1xJQkVnOXA/SC48ZWtILSxaRDJtP1AlSWthdGZNJSY3VHRBYTZDMFhCVStBOVs3OFApXWsjaWpZMWJTOGtQJDhraCk4UjNbKkxJODpHODpvOCZwLERsc1VmP3AuVFZVRlpTXD46IidORycsOi1nbnM4R0JUJWtGYVRoTkM2UHBJOkMsK1dFVkFfK208Vm4pZl8hcGwwSmNxUm5RIW5YbkVxMjlsaTsjRlxxJGhJIWlAS3RGP08uUEdQVG04dTVrdV1eWV1UVUpFYjlEVyxjMGBnR0ZDKyJAbjx0LyJvPjU5TEdnMUhwMjEqOVUvWyUxM29TKG9wQjZdRVJmXHNQNXEhcyhbPztLTjs1UDNubDZGa0ZyMVxUb2ZxXj4vPmtZNyopQT44ZzwpW2gyP1ZQR2xJUTthOSVbNyw0YVskYThVcXFWMl1iaVwzZThLOzpaQUI5KD0jTypJUEBoMWVsSlc8RVo/MVdsYStuaylSN1Q5TjRuPFBiNi83VnVMZ3NWWCZALypIMl5EZilbLEEnVjQuaSVKPDFVOGlDPChtXzwoLlldViFCRT8hRjdgb15BSmhbN1heL3VzWiVTbkVZN3NgcTUpckxucUZxInFyclQrWF1ONX4+ZW5kc3RyZWFtCmVuZG9iagoyMCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxOTEyCj4+CnN0cmVhbQpHYiE7ZGdNWiUwJjpPOlNiWmdXLF9eLWFoUGRdZENTOTVUUSJOYFE7J05kMj9jbWshVmU8WD80WSVzW1BoXVlHMVo3WHNzVk8mLV4vOTV1STMjbWg9UWlZLzpaZSdGJ2NsOWRULmdDc01pIjs+ISFYQDknKyo6Yjc1Xl88UCQkUkQnNiVtMEAiaVUvWiszXUpaUzJrK2UmZkw4JSE9c3U2VWxbOXQ1ZHU3IV5EdSVicm1cXltnXiFUZmktZEBTTUoqRExIM18sMzpMXmlaTDNXWS4nZm5SM18lUjc2XDNPZT5gWChTb0ZsWj9HOmtORz9wb1JJKE9QR1BhLFVKIyslJl0nP0tGM2NjKGRBWnQlMElfWDsqUD1FayE/Z0JwaSE+cVlnPVlIZ1k/bGNKWGJCcCRvKE1lbWpAO2ZIPDA3X3JFMUBzKzdaW3A2N0VRRD5ZMSJYRGFabS5HTm1SLyFPXD51byVdVDlHaV00PltXVy89bUs5bU5uRFBWazVCVkdTImt0KFZecjdYRkhnP3QmZHBQQHFaUl1cUFNvOzU6SlRIY3NAVyRWcEBvKy4tTnFaREtwVm5OQkgsLHUkKVBpNSckYzZXISJLOSthbktdYHBcXSxaTyZKYGEwNHJOZ3NYYzNKXFomRCJeO1ZVY1hONW1JQj0uJmM5XjF1RU5JcEM3WWVAYDxcMSRMdWxPakRAKkVAQD45Ni84SUVBbDFvPmZAUD5EcCIyRmNmaEtpLD1LQ2xBRTVhZG85NGFXQWciOHBfZ1BJXzYuPjw9bUYoZE0lNFNia3UzPyRrLlQvMTw3bkckVHFJUSFJc2MlTGIrN2UoPTNxRCstUmhBLGNSPTpJVS9JQ00wTV1PZyEmVkxdNFpeZCwtKyRvY0Q3MWNgTW08YkJWMyotZCltU1QxQWRqLEE9I0wkaiZbSGxubj4xWS1HRVVcWGVnQyt0LlxWLTIkJ3EjQWhlUCxcTSFMblpIPTJeOzFlQ1ReQGVqMm5YKzxjR0BlMipSRlM6VF1zUTQnY1ghLyVeTyk0LGJQVipWYFRWaTJTW3I9UHU1ZjdPXCJBJCE5RE9eb0NRc1gwdDNMVV5IRVRUXFZqP2lna0h0SCxRN1NJV150UlY/UDtIP0MkUm5QXy9tRTNuJkFHQUVjMk4hb0xvNzJgamc6PEBnSG46OTxqI1ojV2EuSEg/bS1fZyZfUXBNcVxoaz1ZTV07YUMocDUxW1pgL2FLZWFkPXA9UzZddDQtYE9DcmZmNStkT0c2M0Nvb2M5MjhVQEJGMmsib0hcSzMxLyRCJShJWy1cWkY9Y1E7SGpNYmZBIzFLRCdMYlVJaGdacDJoLGRKO0M+Oy5NLG9hWGojMmBOQ2IuY1JkPVFQQSEnYjY5TlA2cklDRXVrMGdNb3AjL2pBIW1YSCU2RVhzWGM9KWhMLDxQcWtyZCtcXyJocHIrVTIkWDRkRGJiN2hCOTJLMlMyMHVuQiR0aDNqY206Zis5ITkhODE+TGpgN2prNidPUTRhPXRpYnE8Y19fJksxPEZmcjRcND0nNlVvZyUkOmk2THBlRVtSPUtcRE9CWUA6b0Vncm5malI7SzUhMkdTNDhOIU1hdEBLZ0VfWUhNNWVWO2EoKSFAPGgkU1M1V2lcJ1trbEQzUkhWVzdIVjZkPFpWTWBYX3QrMyRQS0VoSnJNNWEuJDZSTFg+UW9BaSRXOWk8Xy8haXEvMjtRNStdVWciOEJuZ3BSQmYrTEtkM0NwNXRJTCtlSWJGKCtJVFg+K2Ypc2U7Um4hSWtcRmBLXVNNWlxuNlxwXUtkWzgsJj9lXHNLa19wMFZvUXRwKSklbmspUiNvNl4mSzQrcDVVP0QrY2MoVTY1OXJSJlNUKEJbUzc1Q0JMQnVTaSM2J1IxOU1lX0haNSNuayVfTlZSZTJvME87aU4zYl4vWWdOOG0rYlUuMEpRSitwalVxIm9Mcic5Yz0mTkhVLT80Nl5iK1dBRTpbPF1mLFVbXSo0OU0yVj1hVktWZUNLJyhFQj9SZ0NoWCZsO24lYkxBSmg3Yj1iQzpmM2g0LGkxRCVgUmFvO0sjUFU+PSw9U2ZGZ2VWYHJWbUBNUWcqSkwlST5GLHM4VC1CYU5TOVZ1UG4nXHJPQWo/MyNRNXJSaGQvYiFXJycyZiI9V1AwLFB0I21Rb2hULkE3WEJpQGYpZTY0N04oKmZCWWE6PUZTL1o+ITZVRDFWNC5mN01pJHVOTDRBQjohSiY0YThociMpYkJjJz5uKlBpQWdhYEI2azZGPDZFQyUhS25NJlVgPUhpUC1ZaCMpYG4tL3Q4UmMydTIqdGpZV0U3L3AwZkZiNjlWMC41LVhjNz5IZHUxPWQhT0o+SXVVYyV0PU5kRkNJPUdBI1klbDNGQ085UlE1VTE8MHU2RlhebHUtbDFLNGdOPXIjTGlMUE8pV1BPMk46TEhrQ09UZG43bDsxRmRBJj1bMFtBWmI7MGNSW2ssSjBKUmxlb29ONSUtKjhxZ2phOzVfPEZMdE9hcztHOSIqKTo4MGVlNFBeRX4+ZW5kc3RyZWFtCmVuZG9iagoyMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxODM5Cj4+CnN0cmVhbQpHYiE8Tz9aNFtXJkFbMyUuSU0lamY8WTwtV1BdZTplaCdvKjhYOjdzTUtLSDA6IyJyTGFja2RzIVZZSnIsVUhVJSgjKT0vRE1xckZpWjdLSjgrUTpeKGY6LGFHOSY9OyJzXEJfTCZwPGdSS0FbQF9XVnRvVUwpSWwnJzA3XG40SjNMNnUpVy1KMStrKytKMmVaPGBySWxrX01fO0dZIU07O1QhL1NyU2RTQWVgY2wjUWY3VzcraSl0OFlFTiplYFg/MkU5LFBUOTE1PkM6TD1gblNCbzQ4bHFAJy1zPD9SOTRgWCg7WWdRbyYmUi90ayduT0tlTlRRcThFVElDMlRBaU88OCcuTy8hKGRGNEE3Tmk8YTpfZV5Iai5OJ0hyPjBCM1lmSi9CXUEzJCchWi4zVDBaLGtTOjRMOjBgYzJRTzhGXHJ0YGJdSDI7Xl85Vj5oNWxJRE9vS15pNHVfZ19SQVUtWj5mYVhnTWNUPypJXjZJSWYwYDEtOUtmP1k0XzU2NFYsITtJYUhBR0dzXzdRaGdHaF9gNSVdXm03aUIwMHIscE9OOXE7KCgoLTpBYHA0SEUiWSZpKDtyO1gpb0E4RD5RLGVaNmNwSkMrPmU3Tm1TNDYxPVcyaCIsNmcxXTU/SD5ZS2Q4N0c1Zz0jV3BwW0hKJzh1OXFzVSRbbkJQaC5nMT5NLkA1SUsrJSVwV1soXDUjLjE5WiUyUVoxPzEuJSJPP0RKMkglZUxCVyInPUhAJlpZWyU9aXJBRGpvU2ciJlc7OEEpRzo+ZUc9XVJka0ZXaVo3QyhxdFI8MiVSZypnb080WGlDZl50aFlmJyJTPVdYXD4yR1hxWTsxZC9GN2RxQ0E5bD1BOEZMLDhTOSMvJjw4OyxQQmYnWiluOl5hb0A+ZmlyNFV1WUNiMzFUbSM3RDInMz8mRW50VjpxXk0qTypta2VAaC11O0A+SUBkJmo3cyMyTyRRaiQpWTNaLj5NOCxJUCcmJy44QDgwcmA1c1RtK0YjOD4nY21MWGczNzVuR3ApPUxWSm8nVmRuM0JyLSEuW0RxSD5DUTZlWGhxVllCRUVdPV4pc0xlPTltVFYrR3UvOj9nY15eQSRiak9JazhyIy0jZ2o3ay4jW1JwOWBlU0E0TCE/Q2wwInIjR0tcNidOZFIqYVNYM0NTRnUudDxbNT5KPiJNPztsR1UkJWovUHJfYiNpLTlTO18+ZGplZTZvKShGVmEkKEMzZXBLXVpcVitsdWdQIVxcRjRVOk0/QVU6IjQ8KVNYWWBZL1p1TCJiRmE8RFpDSEg2ODJDQVdqNDJeQD1wKzhRb0c5QGYuJl5KT18hXUxwXSpPcWE4UXMoJXRmcD1eOlRUUjJESihWTUo7ck42K3VJOFQuYSo2S2FHWkRcXGJzYy08TytIV0dGU0lycTFTR00iQnQrTSFyYDhecHE9LSRpRGwuSVgrWHExY0xNdWJMTzFXVWQxUFRdIiFIYFxPaUxbXjJfZWQoUS9jbThXJyZITHA8YVIhYl5jIkRoNURkRjQyWl5SZl5gWF9sM09WPkZBWGVUOkZaR19xQChGclxTbk9BRFJtY1E9IllwWXRGPyY6QC1OQlFwOlZYMCQ+ZiJFS1pDNzhfS0JsZDdqZl1ZQCooPGkzYHM6OSNpPWZQOittOEBzYDw4QGE5YjREMGpRMTIoY3FlXm8rOWgocmBSOE05UUpeYFBQO3QhNUI7dSk0MU9fVDQ7ZytRQ0lZbjJcV0VRYlA8VU9QSG89Q2ZLWU1SMmc3V1pjZUQkTWxYT0RgWSxuMFtSYHNuPy9EUlknaXNJOWYzSz5rYToqSCNgVVI9SCpxKDU5REE5aFNzPDlEOz1Bb11bZkFRNDcnL2VPITM3bSFMKWZPMXFUOi8tMzhMYUtaW2ZGXmpVcyVbNXVmXDF0ZFpMN3N1bkV1TXFKKjswcylnSSYtTVIxMEZnVzgiKUoiXHBMLyxvZVAlbzsyN2JOXF1DcSNJPl1YLjZ1aSNPSiYta25SJU9gVFtHYmMjZVQ5P081U0Y2MVJEcHJGNFdyKyVeZE9YKW0odVxoM0YqLS04V1tTKCUpQFlTUVNGQDRhSVVLaEBwQElNKyUtP3JgT21JaFY8NTQ4b0VzIVcscDFHRFJ1JTdxOWpiIipqSWxLImBGM1hxMzJZYV5ncEQzbSM7UEtYNk8tUUpyKjs2NiI3N1EpMXVkbVNzTV5VPCI2Ji5FXkdBMVtMP1BwYUQ7Lk1IdSlKT3FQZCVfK0JaWyNLbU9icUJDaG5IJWNWTHMhPWhTcTdPNFJGLkw5MiVybFFAR2lGSTZmTEZmQS9kako3RTgtT1xROUtxaWRAMF43YDcqcyJAcVleRDZXbjstInFgdWw3KC50bT1FXyE6MydSM21EcDNiUTNOYWA3I0I7ZjJnZlw6WW41KE5NbTkvWk8iITEtOkIpfj5lbmRzdHJlYW0KZW5kb2JqCjIyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE5NDUKPj4Kc3RyZWFtCkdiISNdaGZHOEgmOlZyNFomYGRsVyg4JDZcWWdjSzNkNmNaZz0xP0BPciMhR1JoZWcxRSY0KXI1UTRbYkFGLnM5Q1FmWGonNFw7ajkmSFFGLSY3KSlEZV9KMiUsYlMnbiNuMDojMy1SdE8qRUBtSlpKPDRGJENmJiNUVV0iIUdXMWxhLVFlQz8yXUBhWTE3NXJSSlhvNT1cKylJYDpcTihMTipOblguLTA1bmJxOU49OC0oKiE8Ki9zUio6YWRWRWo2Jz5mXFtXaSd0dV1vOTY5OG5kVVBtXz4lbFImOFJcM0soZGlvamoucmdLQVV0NlQ5SnNMVC9CN1JeLV90WlZbKzBaYDo3KnRpcWZYcFNNMSZcS1lyRk0kXG5naGdPRl50SjswS3FCIi9gOywyaGNCYkBJaloyJDk4RDBdLSgqKE9ZW1JLb2IqcVhXa2dLNjNnYzk3ai9VZDdlKFgxWmFYVUheRGRwKEcsXlE3WFo8bWErbmwpcmBOKkQlJGVwSEhHTDNNWXMrRlwtbGEoQykkKDVtbzQwYzJbWzRGJWknQDZhUjhzakpvWWhLQmMsOV1oSltWP1ZqZUw6KkkwS1wvb11EXTYwOyxINlQ5WEtcJHBVZyk4amIzS0VTYkk8MjdIVEFZZGtKLnQpXlpUI2VJazRHI1twLTJSTGdNWTQzZW02PlUkWylVZ0sqOk5zSD09Wjo1IUZKVi8oOlgiaWIjSkdGQGRcam9JIyZwUXNkIU9XXUI3Z0MyU2VGbSJOOEdmTWxWI0FqcWRLPTU5ZGYpZmk7V2RbVVpVYyVDNltPLEVYW1VyLldDOyt1WFtVci5sLlVJaCFVXEVAcWVpVSdGa28+M0gxMSUjaiQocj9IMlM5T3FmWTtSN2ctPkYrcmhNMTxbUnQ/LDBrXTxrbGUnTDtrKGI0Rl5FIWAkPUFkI2o4UzFYQjxCZTVmUExnYzVZJEAiPGUrbnUsSlsvLF51WD5haTJAQXVjTChzVzwhdFxKOCo0Oi5lUCErS10qLkNRLzdiSWpnVkkoOz8vYyw7WE1zU0JNT0VLOi1oT25cZ1ZJKDsxJE5GIzE/KksoTHFpOi5aZVZsdUcuMyZaWVQlODNbLVJeZl0lMURINGEjJDQ2cyFIWkI1WzFYSGVkQmdLRVtzVEdPYWtocCFrXXJSL1RxPWM6M1Ngb0cmIlZfNHBZSWYpSCtWJy5uQnM0NDFAbVtiRzUqb2xiXVhHMGpDLkcwakMuSlk2NW5ba200ZG5fVWU2K21ZMHNtWWQoN0UnbSpDbS4qOzMiXls8Sk80LmBJWj1nZFtmL1QzUT8xTVEpNypEQlhaTDNxZjJval5rVlZZKSlSREViO240ZCEoPmk5Jm5NViEvOSQjPms0VUdGXXM1LTQqTmcySjo/NCU0NU1pVklrMTNsYztMRS1oaFJBUT5fQktIdT0uL3M3QHU1QStEW2RHazdNR1EvWjNVRmJtYyc7a3EvaT1ZOGpbZ0kzPTNVNUMrMlIhWjluTnFEYHFmQ008aDt1dU1PPS5bY2g0YWAvWV9FQEdMQ00kUkRVdWRJMk4ldCdIJEAuaE83QVM2Nz1sLF09PTM4aGFsYWVrWTdbRkpXInEqXU1IRVYkOGYja1Y5PlgjOU4pIkdubmlWcjQpTlV1Ilw2LVIvXmU6IVMxNS89PDhZbUtlQEonIUglMjpRaDYwOyplcXM5YTE3LFxWZVctZCtaUC9HZVpybmNZUWJdNydbU110PEcjbDooNi1vVF4hUWZYcl1fMXRtRXBmXVcnKmFnc1E4ZF8+XlhXbj9VQDhkUVQmdUtYZCghLl9tX0AuX0BbNEdMNTdiWTgpZCxjOVxnJDxyXi5hK2ljOHBjPDhAdS02aDIpQS5NKilNUCVdRFhLNi5vY3VZbUNrbmVnanVPcWRtX28lV3NgK2k4KCM8L2liTzIsazM9MVlcYSlVV0QxKltOMjMiKltsVWFTYDZgSjVrQkpHTTAlclsyQTZzbFlFXitgJ2guPlZOQmZMSjk9OmRycD9jbl1sKTFxMF5ZMyxBMiJvU3AwJSpfaWNmcScvY1RrKS5lSG9vckY2M3Jdc2dyQ3AmOCtXM1dIOEYhcTk7LkgrWWc5a0svYm8oaTdyJyRwTz9xNlpgNSw6dHA8UGwmI1ooMFBbMixxYihkblxoPioybUVQYWtDR1JQWUlINCVYPEtFKDsqLE5IMypMUmIraFI/T10zalA5WUUrKmxdZENON0wnZmNTQjQ7PUNpYj0nWCY7YSldVThpImIrcVhZYCklZjArYXVzTEVRIVMwNmFyYCshYywtP25YJSJZY2FMP00xOTlxcyVTVztVUT5acmE8MENfdDpOQSRJS2k2SHQ/VWZhTF9xR24hZ0FFRFxXa3RZa2ExPCl0LHU9XzcpKykqYUNnPyZrJiJUNVNxNF0/NyteMmgzcE1NWDBDKSpYOzpmSmAzWDNOJnNOIyVkWTlPWV9gNmIpV1ZVUHBVTFJQXixxcGduaGBSOkQkZVYvNi1QSCZmYUFkaTRbbEs/NUIibWpEZlFaTkBhTVEpPy5tKDNTTXJENmo2anJySGZxZElbfj5lbmRzdHJlYW0KZW5kb2JqCjIzIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDEzNjAKPj4Kc3RyZWFtCkdhdWBUPyNTSVUnUmU8Mlw4UUdDN00yVXEoRG1AZ0VPbDEqaDU4blwhSTgqYWc8cSstWSFnNTpZVExWUThwOTZgKmYqKklDcXQzPk1FTFhnRjIoJldhIz5gRnElZEEsXzxqQWQ2NlRQOCQsJG5VM1IiZTByZCppdWsoYD9QclddT3BfQUhWZEdZdCxAOmlHdUhkZEowcD85RylwIV05UyUwRmhVNltQNC9wQi00RjdqbVRPMjAvSi0uITpKIShXRTk9V11uXCVQYXJLUGFLOmE2Umlscz5rSW1OZDwmKjE1VitXZyZBOk51ZlYyQjdsXTpPS2k6NDpvc184ZVYjLSlUTXRUYG5SKCwic2NKMyxgTVlAJDZEcT4tciVJX19oVWVPSXNYdEJOJjpwa0UmNz5pWldyYlVMVGA6SjwlNWUlWyVIbCo0JFE5S2ktPjdzK1hHSnVjYiUqbU5jVTcoN04xNjBTQWw4ajtPVzdONidPKSI5S1tCcEVGJD4uIlNdM1ZJOFQsMVBbYDVvZkowNEkvWUhvRidjXmJib01yRisjNSJjczEwTkRLInJSWzpaXCZ0dTFFRm1OQzl1b1xKZ2haImBVXV5UXGhDUkQkMmZJczE5bEcxcm9KWW8qZiVaMCtMJVI+N0lGVS1gIWIoOGhuVmtUYzRGIWJXVzojMC5jKztBb0Y8UGooJHFAIz1ITG08cSUpbGpDQmErWlZSVW5kUScpND5aSGgyO1onTl9MM1R1P0MucnFiQChZZlQ/UU1KVVY0JSE5RWZxIkU9QFJeZ1cobk8yPylzbWc+Pz9hUT5wajludGttZ2NQSS0oJDUpZzwuaFEmVV01Rj9IV3BAW2dwOltjTyc7cChDUFs/RG5nZVMvUTInM0lwYk5ASGdSaFpEZ0xJVHEiX1hFQC01OUQ5LC8qb0RzPjEyQGMrTDFgaHQ4ZTpyN3NANjNWYT9rJEgtKCIpMzFSXE1IKCtNVypKZitRT0plUVBmWyZyQm91WGFOTCZTQ0ZFRDlNKDJOMidhSGBuK147Ly4xPis+Mj9mc0MtYC9kcjcnZkMnMzIhImBDMTpYKDg0dWduUXFVNTdSQDpXRmhdTEdGJzVPLlk1bl4nQllWXUt1IyFIO1lnVEFRN2tIYkBeXzpgU1w+WG91OjtkaXBJTGtCLWhaclcucDtqMz05UTwhLWhcXGdQYWprJ2NhJlNzak1dWnIjRFpscEhVRUdNW1kvQC10WjVFO1B0aGdqbVRlPWtiY0olVHNAOURyO1BbOSFAIVZLPClQJ0JCLUMobHNGdWRAMFYqNmtxbkctSylgNG5iTklxPChTaHI8UyFcUydec3Q6a0gmTzNDNG87ODJJOGcoZ0opW2RxYnRGXThGNWVrVmEiSmlHNFNdO1xKMikmPSJeMF1dRiQ3ZkpmbCdiW3NwZjUlQkVoVUAkKGliJWg5aEQtSHA6Q1ZSbGRPcThPQ3UzZXJqZXMjSS8ibjErRl1YKWw9cDJyOGtIUS4jOC9jLDwqS2NhN10nLCcwRnI0PDJQSTlBVTBWJFc2YD4kdFM4OCElUy9scSNHUWlibTFmNzUqXl9mM1JfTD1BPnVbLV84byc/MXFldUloakI7PyZvTS5KXyspPVYqUCI9K2NjczEnZlcvTVQuTkhFNTM0TW9oaGpCJVFPPVE9cWsqVnE1Zjs1Lm1hZWklaW9jKm89TmVMLis7PVJAalptJ1RmbEc+bDRUcF4xOSg0Sj81QlBccnVZI3FsQ1xhQkY1VGBbXCwyZyUlXytiU0Vka2RkanRjMysvTHJyUTZkRDpBfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAyNAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEzMiAwMDAwMCBuIAowMDAwMDAwMjM5IDAwMDAwIG4gCjAwMDAwMDAzNTEgMDAwMDAgbiAKMDAwMDAwMDU1NiAwMDAwMCBuIAowMDAwMDAwNjcxIDAwMDAwIG4gCjAwMDAwMDA4NzYgMDAwMDAgbiAKMDAwMDAwMDk4NSAwMDAwMCBuIAowMDAwMDAxMDk1IDAwMDAwIG4gCjAwMDAwMDEzMDAgMDAwMDAgbiAKMDAwMDAwMTUwNiAwMDAwMCBuIAowMDAwMDAxNzEyIDAwMDAwIG4gCjAwMDAwMDE5MTggMDAwMDAgbiAKMDAwMDAwMjEyNCAwMDAwMCBuIAowMDAwMDAyMTk0IDAwMDAwIG4gCjAwMDAwMDI1MDcgMDAwMDAgbiAKMDAwMDAwMjYwNyAwMDAwMCBuIAowMDAwMDAzNzk4IDAwMDAwIG4gCjAwMDAwMDUzNDIgMDAwMDAgbiAKMDAwMDAwNzA0OSAwMDAwMCBuIAowMDAwMDA5MDUzIDAwMDAwIG4gCjAwMDAwMTA5ODQgMDAwMDAgbiAKMDAwMDAxMzAyMSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwwZTdkMjMyZmRmOTY3NzY0ZWNjYmYwYzdlYTY5ZjU5ZD48MGU3ZDIzMmZkZjk2Nzc2NGVjY2JmMGM3ZWE2OWY1OWQ+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDE1IDAgUgovUm9vdCAxNCAwIFIKL1NpemUgMjQKPj4Kc3RhcnR4cmVmCjE0NDczCiUlRU9GCg==';
+$('downloadPdf').href = STUDY_PDF_DATA;
+function showStudyPreview(){
+  $('prevBox').innerHTML = '';
+  const frame = document.createElement('iframe');
+  frame.src = STUDY_PDF_DATA;
+  frame.title = 'Digital 1A study material PDF preview';
+  frame.setAttribute('loading', 'eager');
+  $('prevBox').appendChild(frame);
+  const note = document.createElement('p');
+  note.className = 'muted';
+  note.textContent = 'PDF preview. If your browser does not display it, use Download PDF or Open PDF in new tab.';
+  $('prevBox').appendChild(note);
+}
+$('prevBtn').onclick = showStudyPreview;
+$('openPdfBtn').onclick = () => window.open(STUDY_PDF_DATA, '_blank', 'noopener');
+
+showPage('home');
+
+/* ---------------- TEAMMATE'S ORIGINAL LOGIC GATE DATA & BREADBOARD SIMULATOR ---------------- */
+const G=[
+  {k:'and',n:'AND gate',t:'AND',c:2,p:0,nc:0,f:(a,b)=>a&b,e:'Y = A · B',d:'Output is 1 only when all inputs are 1.',s:'Two normally open buttons in series. Current flows only if both are pressed.'},
+  {k:'or',n:'OR gate',t:'OR',c:2,p:1,nc:0,f:(a,b)=>a|b,e:'Y = A + B',d:'Output is 1 when at least one input is 1.',s:'Two normally open buttons in parallel. Pressing either one lights the LED.'},
+  {k:'not',n:'NOT gate (inverter)',t:'NOT',c:1,p:0,nc:1,f:a=>a^1,e:'Y = A′',d:'The output is always the opposite of the input.',s:'One normally closed button. The LED is on at rest and goes off while pressed.'},
+  {k:'nand',n:'NAND gate',t:'NAND',c:2,p:1,nc:1,f:(a,b)=>(a&b)^1,e:'Y = (A · B)′',d:'Output is 0 only when all inputs are 1. A universal gate.',s:'Two normally closed buttons in parallel. The LED goes off only when both are pressed.'},
+  {k:'nor',n:'NOR gate',t:'NOR',c:2,p:0,nc:1,f:(a,b)=>(a|b)^1,e:'Y = (A + B)′',d:'Output is 1 only when all inputs are 0. A universal gate.',s:'Two normally closed buttons in series. Pressing either one turns the LED off.'},
+  {k:'buf',n:'Buffer',t:'BUF',c:1,p:0,nc:0,f:a=>a,e:'Y = A',d:'The output copies the input.',s:'One normally open button. LED follows the button: pressed is on.'}
+];
+let cur=0,held=[0,0],latch=false;const ptr={};
+const col=v=>v==null?'#7f93b2':v?'#ffb400':'#5b6b85';
+
+function sym(g,a,b,y){
+  const k=g.k,tri=k=='not'||k=='buf',orr=k=='or'||k=='nor',bub=k=='nand'||k=='nor'||k=='not',one=g.c==1;
+  const body=tri?'M22 8V62L72 35Z':orr?'M18 8Q52 8 80 35Q52 62 18 62Q36 35 18 8Z':'M20 8H50A27 27 0 0 1 50 62H20Z';
+  const tip=tri?72:orr?80:77,ya=one?35:22;
+  let s=`<path d="${body}" fill="#0e1d33" stroke="#35d5f2" stroke-width="3"/>`;
+  if(bub)s+=`<circle cx="${tip+5}" cy="35" r="5" fill="#0e1d33" stroke="#35d5f2" stroke-width="3"/>`;
+  s+=`<path d="M0 ${ya}H24" stroke="${col(a)}" stroke-width="3"/>`;
+  if(!one)s+=`<path d="M0 48H24" stroke="${col(b)}" stroke-width="3"/>`;
+  s+=`<path d="M${tip+(bub?10:0)} 35H156" stroke="${col(y)}" stroke-width="3"/><text x="-12" y="${ya-4}" font-size="10" fill="#9db1cc">A</text>`;
+  if(!one)s+=`<text x="-12" y="44" font-size="10" fill="#9db1cc">B</text>`;
+  return s+`<text x="146" y="28" font-size="10" fill="#9db1cc">Y</text>`;
+}
+const W=(d,c,on)=>`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+(on?`<path d="${d}" class="flow"/>`:'');
+function btn(cx,cy,k,nc,pr){
+  const cap=nc?'#f59e0b':'#2563eb',capd=nc?'#b45309':'#1e3a8a';
+  return `<g class="sw" data-i="${k}" tabindex="0" role="button" aria-label="Push button ${'AB'[k]}, ${nc?'normally closed':'normally open'}, ${pr?'pressed':'released'}. Hold to press.">
+<rect class="hit" x="${cx-40}" y="${cy-40}" width="80" height="80" rx="10" fill="transparent"/>
+<rect x="${cx-38}" y="${cy-4}" width="12" height="8" fill="#c9d1de"/><rect x="${cx+26}" y="${cy-4}" width="12" height="8" fill="#c9d1de"/>
+<rect x="${cx-28}" y="${cy-28}" width="56" height="56" rx="7" fill="#2a2f3a" stroke="#0e1117" stroke-width="2"/>
+<circle cx="${cx}" cy="${cy+(pr?2:0)}" r="${pr?15:18}" fill="${pr?capd:cap}" stroke="#0008" stroke-width="2"/>
+${pr?'':`<circle cx="${cx-6}" cy="${cy-7}" r="5" fill="#fff" opacity=".35"/>`}
+<text x="${cx}" y="${cy+50}" font-size="13" font-weight="700" text-anchor="middle" fill="${pr?'#0a7a4a':'#222'}">Button ${'AB'[k]} (${nc?'NC':'NO'})${pr?' · pressed':''}</text></g>`;
+}
+function board(g,h,y){
+  const n=g.c,nc=g.nc,c=[0,1].slice(0,n).map(i=>nc?!h[i]:!!h[i]);
+  const R='#d9363e',K='#222',Gn='#2fa84f',Bl='#2563eb',Yw='#e5a50a';
+  let s=`<svg viewBox="0 0 760 400" role="img" aria-label="Breadboard circuit for the ${g.t} gate"><defs><pattern id="hole" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#b8b19c"/></pattern><radialGradient id="lg"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient></defs>
+<rect width="760" height="400" rx="12" fill="#efeadb"/><rect width="760" height="400" rx="12" fill="url(#hole)"/>
+<path d="M20 28H740" stroke="#e5484d" stroke-width="2" opacity=".45"/><path d="M20 372H740" stroke="#3b82f6" stroke-width="2" opacity=".45"/>
+<text x="24" y="20" font-size="12" fill="#c0262d">+ rail</text><text x="24" y="392" font-size="12" fill="#1d4ed8">− rail</text>`;
+  s+=W('M65 148V28',R,y)+W('M65 28H150',R,y)+W('M65 232V372',K,y)+W('M690 372H65',K,y);
+  if(!g.p){const xs=n==1?[330]:[270,390];
+    s+=W(`M150 28V190H${xs[0]-34}`,R,y);
+    if(n==2)s+=W(`M${xs[0]+34} 190H${xs[1]-34}`,Gn,y);
+    s+=W(`M${xs[n-1]+34} 190H464`,Bl,y);
+    xs.forEach((x,i)=>s+=btn(x,190,i,nc,h[i]));
+  }else{
+    s+=W('M150 28V190H190',R,y)+W('M190 190V120H266',Gn,c[0])+W('M334 120H410V190',Gn,c[0])+W('M190 190V260H266',Gn,c[1])+W('M334 260H410V190',Gn,c[1])+W('M410 190H464',Bl,y);
+    s+=btn(300,120,0,nc,h[0])+btn(300,260,1,nc,h[1]);
+  }
+  s+=W('M536 190H576V226H600',Yw,y)+W('M620 226H690V372',K,y);
+  s+=`<g><line x1="464" y1="190" x2="476" y2="190" stroke="#9aa3b2" stroke-width="3"/><line x1="524" y1="190" x2="536" y2="190" stroke="#9aa3b2" stroke-width="3"/><rect x="474" y="181" width="52" height="18" rx="9" fill="#e3c697" stroke="#a88a58"/><rect x="484" y="181" width="4" height="18" fill="#c0262d"/><rect x="492" y="181" width="4" height="18" fill="#c0262d"/><rect x="500" y="181" width="4" height="18" fill="#7a4b21"/><rect x="514" y="181" width="4" height="18" fill="#d4a017"/><text x="500" y="172" font-size="12" text-anchor="middle" fill="#333">220 Ω</text></g>`;
+  s+=`<rect x="36" y="148" width="58" height="84" rx="8" fill="#2b2f38"/><rect x="57" y="140" width="16" height="9" fill="#c9d1de"/><rect x="57" y="231" width="16" height="9" fill="#c9d1de"/><text x="65" y="168" font-size="15" font-weight="700" text-anchor="middle" fill="#ff7b7b">+</text><text x="65" y="196" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">5 V</text><text x="65" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="#8fb4ff">−</text>`;
+  s+=`<circle cx="610" cy="150" r="78" fill="url(#lg)" opacity="${y?1:0}"/><rect x="598" y="189" width="4" height="37" fill="#bbb"/><rect x="618" y="189" width="4" height="37" fill="#bbb"/>
+<path d="M588 182V150a22 22 0 0 1 44 0V182Z" fill="${y?'#ff4a4a':'#7d1f2a'}" stroke="#0005" stroke-width="2"/><rect x="582" y="181" width="56" height="8" rx="3" fill="${y?'#ff6b6b':'#6a1a24'}"/>
+${y?'<circle cx="610" cy="152" r="11" fill="#ffd9d9" opacity=".85"/>':''}<ellipse cx="601" cy="140" rx="4" ry="11" fill="#fff" opacity="${y?.6:.22}"/>
+<text x="610" y="252" font-size="13" font-weight="700" text-anchor="middle" fill="#222">Red LED</text></svg>`;
+  return s;
+}
+
+function render(){
+  const g=G[cur],n=g.c,a=held[0],b=n>1?held[1]:0,y=g.f(a,b)?1:0;
+  document.querySelectorAll('#gtabs button').forEach((x,i)=>{x.classList.toggle('on',i==cur);x.setAttribute('aria-selected',i==cur)});
+  $('stage').innerHTML=board(g,held,y);
+  $('sch').innerHTML=sym(g,a,n>1?b:0,y);
+  $('gname').textContent=g.n;$('gexpr').textContent=g.e;$('gdesc').textContent=g.d;$('gcirc').innerHTML='<b>Circuit:</b> '+g.s;
+  let r=n>1?'<tr><th>A</th><th>B</th><th>Y</th></tr>':'<tr><th>A</th><th>Y</th></tr>';
+  for(let i=0;i<(1<<n);i++){const x=n>1?i>>1:i,z=i&1,on=x==a&&(n==1||z==b);r+=`<tr class="${on?'on':''}"><td>${x}</td>${n>1?`<td>${z}</td>`:''}<td>${g.f(x,z)&1}</td></tr>`}
+  $('tt').innerHTML=r;
+  const st=$('status');st.className='status'+(y?' hi':'');
+  st.innerHTML=`<b>Button A</b> ${a?'pressed (1)':'released (0)'}${n>1?` · <b>Button B</b> ${b?'pressed (1)':'released (0)'}`:''} → output Y = <b>${y}</b>, LED <b>${y?'ON':'OFF'}</b>`;
+}
+
+function pick(i){cur=i;held=[0,0];Object.keys(ptr).forEach(k=>delete ptr[k]);render()}
+$('gtabs').innerHTML=G.map((g,i)=>`<button role="tab" data-i="${i}">${g.t}</button>`).join('');
+$('gtabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('gatecards').innerHTML=G.map((g,i)=>`<div class="card gcard"><svg viewBox="-14 0 170 70" aria-hidden="true">${sym(g)}</svg><h3>${g.n}</h3><p class="expr" style="font-size:15px">${g.e}</p><p>${g.d}</p><button onclick="pick(${i});showPage('lab')">Try it in the lab →</button></div>`).join('');
+
+const stage=$('stage');
+stage.addEventListener('pointerdown',e=>{const s=e.target.closest('.sw');if(!s)return;e.preventDefault();const k=+s.dataset.i;if(latch)held[k]^=1;else{held[k]=1;ptr[e.pointerId]=k}render()});
+const up=e=>{if(!latch&&e.pointerId in ptr){held[ptr[e.pointerId]]=0;delete ptr[e.pointerId];render()}};
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+const kmap={a:0,b:1};let kb=null;
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||!$('lab').classList.contains('active'))return;let k=kmap[e.key.toLowerCase()];
+  if((e.key=='Enter'||e.key==' ')&&document.activeElement.classList.contains('sw')){k=+document.activeElement.dataset.i;kb=k;e.preventDefault()}
+  if(k==null||k>=G[cur].c)return;if(latch)held[k]^=1;else held[k]=1;render();if(kb!=null){const el=document.querySelector(`.sw[data-i="${kb}"]`);if(el)el.focus()}});
+window.addEventListener('keyup',e=>{if(latch)return;let k=kmap[e.key.toLowerCase()];if(e.key=='Enter'||e.key==' ')k=kb;kb=null;if(k==null||k>1)return;held[k]=0;render()});
+$('latch').onclick=e=>{latch=!latch;held=[0,0];e.target.textContent=latch?'Mode: click to latch on/off':'Mode: press and hold';render()};
+$('rel').onclick=()=>{held=[0,0];render()};
+render();
+
+/* ---------------- STEP-BY-STEP LESSONS (6 LESSONS x 10 PARTS, MATCHING 1C/1D) ---------------- */
+const LESSONS=[
+  {
+    tab:'1. Signals & Switches',
+    title:'Digital Signals & Push Buttons (NO vs NC)',
+    intro:'Digital electronics uses only two voltage levels: 0 (LOW / LED OFF) and 1 (HIGH / LED ON). In Level 1a, you build logic gates directly with mechanical push buttons on a 5 V breadboard.',
+    concept:'A Normally Open (NO, blue cap) push button conducts only while held down. A Normally Closed (NC, orange cap) push button conducts at rest and opens the circuit when pressed.',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="252" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><text x="140" y="32" text-anchor="middle" fill="#35d5f2" font-size="12" font-weight="700">NO Button (Blue Cap)</text><circle cx="140" cy="60" r="16" fill="#2563eb" stroke="#081225" stroke-width="2"/><text x="140" y="90" text-anchor="middle" fill="#9db1cc" font-size="11">Pressed = Conducts (1)</text><rect x="294" y="12" width="252" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><text x="420" y="32" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="700">NC Button (Orange Cap)</text><circle cx="420" cy="60" r="16" fill="#f59e0b" stroke="#081225" stroke-width="2"/><text x="420" y="90" text-anchor="middle" fill="#9db1cc" font-size="11">Pressed = Opens Path (0)</text></svg>`,
+    working:'Current leaves the +5 V rail, travels through the push-button network and a 220 Ω current-limiting resistor, lights the red LED, and returns to the negative (−) rail.',
+    tt:{h:['Button State','Input A','NO Path','NC Path'],r:[['Released',0,'Open (OFF)','Closed (ON)'],['Pressed',1,'Closed (ON)','Open (OFF)']]},
+    expr:'NO: Y = A   |   NC: Y = A′',
+    derivation:['Connect +5 V → Push Button → 220 Ω Resistor → Red LED → GND.','If NO button is pressed (A=1), circuit closes → LED ON.','If NC button is pressed (A=1), circuit opens → LED OFF.'],
+    exp:{vars:1,fn:a=>({lbl:`NO button output = ${a}, NC button output = ${a^1}`,y:a})},
+    q:'Why is a 220 Ω resistor placed in series with the red LED on a 5 V breadboard?',
+    opts:['To invert the logic signal','To limit current so the LED does not burn out','To convert AC to DC','To make the push button latch'],
+    ans:1,
+    explain:'A 5 V supply directly across an LED draws too much current; the 220 Ω resistor safely limits LED current.'
+  },
+  {
+    tab:'2. AND Gate',
+    title:'AND Gate (Series NO Push Buttons)',
+    intro:'An AND gate checks whether EVERY condition is true at the same time—just like two safety interlock switches wired in series.',
+    concept:'Two Normally Open (NO) buttons wired in series form an AND gate. Current can reach the LED only when Button A AND Button B are both pressed.',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="532" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><path d="M90 36H122A22 22 0 0 1 122 80H90Z" fill="#102845" stroke="#35d5f2" stroke-width="2.5"/><line x1="50" y1="48" x2="90" y2="48" stroke="#9db1cc" stroke-width="2.5"/><line x1="50" y1="68" x2="90" y2="68" stroke="#9db1cc" stroke-width="2.5"/><line x1="144" y1="58" x2="210" y2="58" stroke="#52dfad" stroke-width="2.5"/><text x="38" y="52" fill="#eaf3ff" font-size="12">A</text><text x="38" y="72" fill="#eaf3ff" font-size="12">B</text><text x="380" y="52" text-anchor="middle" fill="#ffd166" font-size="14" font-family="monospace">Y = A · B</text><text x="380" y="74" text-anchor="middle" fill="#9db1cc" font-size="12">Series NO buttons: both must close</text></svg>`,
+    working:'If only A is pressed, B remains an open gap in the wire. Only when A = 1 and B = 1 is the path continuous from +5 V to the LED.',
+    tt:{h:['A','B','Y = A·B'],r:[[0,0,0],[0,1,0],[1,0,0],[1,1,1]]},
+    expr:'Y = A · B',
+    derivation:['Path conducts iff Switch A closes (A=1) AND Switch B closes (B=1).','Row (0,0) → 0, Row (0,1) → 0, Row (1,0) → 0, Row (1,1) → 1.'],
+    exp:{vars:2,fn:(a,b)=>({lbl:`AND(${a}, ${b}) = ${a&b}`,y:a&b})},
+    q:'In a 2-input AND gate built with push buttons, how are the two NO buttons wired?',
+    opts:['In parallel','In series','One to +5 V and one disconnected','Using NC buttons only'],
+    ans:1,
+    explain:'Series wiring forces current to pass through BOTH switches, producing Y = A · B.'
+  },
+  {
+    tab:'3. OR Gate',
+    title:'OR Gate (Parallel NO Push Buttons)',
+    intro:'An OR gate turns on when at least one input is HIGH—like two doorbell buttons at the front and back doors ringing the same bell.',
+    concept:'Two Normally Open (NO) buttons wired in parallel form an OR gate. Pressing Button A, Button B, or both completes a path to the LED.',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="532" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><path d="M88 36Q122 36 150 58Q122 80 88 80Q106 58 88 36Z" fill="#102845" stroke="#52dfad" stroke-width="2.5"/><line x1="50" y1="48" x2="96" y2="48" stroke="#9db1cc" stroke-width="2.5"/><line x1="50" y1="68" x2="96" y2="68" stroke="#9db1cc" stroke-width="2.5"/><line x1="150" y1="58" x2="210" y2="58" stroke="#52dfad" stroke-width="2.5"/><text x="38" y="52" fill="#eaf3ff" font-size="12">A</text><text x="38" y="72" fill="#eaf3ff" font-size="12">B</text><text x="380" y="52" text-anchor="middle" fill="#ffd166" font-size="14" font-family="monospace">Y = A + B</text><text x="380" y="74" text-anchor="middle" fill="#9db1cc" font-size="12">Parallel NO buttons: either closes path</text></svg>`,
+    working:'Because there are two separate branches in parallel, closing either branch sends current to the 220 Ω resistor and LED.',
+    tt:{h:['A','B','Y = A+B'],r:[[0,0,0],[0,1,1],[1,0,1],[1,1,1]]},
+    expr:'Y = A + B',
+    derivation:['Branch 1 closes when A=1. Branch 2 closes when B=1.','LED lights whenever Branch 1 OR Branch 2 conducts → Y = A + B.'],
+    exp:{vars:2,fn:(a,b)=>({lbl:`OR(${a}, ${b}) = ${a|b}`,y:a|b})},
+    q:'When is the output of an OR gate equal to 0?',
+    opts:['When A=1 and B=0','When A=0 and B=1','Only when A=0 and B=0','When A=1 and B=1'],
+    ans:2,
+    explain:'An OR gate is 0 only when ALL inputs are 0.'
+  },
+  {
+    tab:'4. NOT Gate',
+    title:'NOT Gate / Inverter (Single NC Button)',
+    intro:'A NOT gate reverses its input: 0 becomes 1, and 1 becomes 0. It is the simplest logic gate because it has only one input.',
+    concept:'One Normally Closed (NC, orange cap) button implements NOT. At rest (A=0) the contacts touch and the LED is ON (Y=1). Pressing it (A=1) breaks the circuit and turns the LED OFF (Y=0).',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="532" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><path d="M90 36V80L136 58Z" fill="#102845" stroke="#ffd166" stroke-width="2.5"/><circle cx="142" cy="58" r="5" fill="#102845" stroke="#ffd166" stroke-width="2.5"/><line x1="50" y1="58" x2="90" y2="58" stroke="#9db1cc" stroke-width="2.5"/><line x1="147" y1="58" x2="210" y2="58" stroke="#52dfad" stroke-width="2.5"/><text x="38" y="62" fill="#eaf3ff" font-size="12">A</text><text x="380" y="52" text-anchor="middle" fill="#ffd166" font-size="14" font-family="monospace">Y = A′</text><text x="380" y="74" text-anchor="middle" fill="#9db1cc" font-size="12">One NC button: ON at rest, OFF when pressed</text></svg>`,
+    working:'The inversion bubble on the triangle tip reminds you that the output is always the complement of A.',
+    tt:{h:['A','Y = A′'],r:[[0,1],[1,0]]},
+    expr:'Y = A′',
+    derivation:['Rest state: A = 0 → NC switch closed → LED ON (Y = 1).','Pressed state: A = 1 → NC switch open → LED OFF (Y = 0).'],
+    exp:{vars:1,fn:a=>({lbl:`NOT(${a}) = ${a^1}`,y:a^1})},
+    q:'If the input to a NOT gate is 0, what is the output?',
+    opts:['0','1','Depends on B','Undefined'],
+    ans:1,
+    explain:'NOT always flips the input bit: 0′ = 1.'
+  },
+  {
+    tab:'5. NAND & NOR',
+    title:'NAND & NOR Gates (NC Parallel & Series)',
+    intro:'NAND and NOR are inverted versions of AND and OR. With push buttons, switching from NO to NC flips the behavior cleanly!',
+    concept:'NAND = two NC buttons in parallel (LED goes off ONLY when BOTH are pressed). NOR = two NC buttons in series (pressing EITHER button breaks the circuit and turns the LED off).',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="252" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><text x="140" y="32" text-anchor="middle" fill="#35d5f2" font-size="12" font-weight="700">NAND = (A·B)′</text><path d="M84 44H112A15 15 0 0 1 112 74H84Z" fill="#102845" stroke="#35d5f2" stroke-width="2"/><circle cx="132" cy="59" r="4" fill="#102845" stroke="#35d5f2" stroke-width="2"/><text x="140" y="90" text-anchor="middle" fill="#9db1cc" font-size="10">2 NC buttons in parallel</text><rect x="294" y="12" width="252" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><text x="420" y="32" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="700">NOR = (A+B)′</text><path d="M362 44Q390 44 412 59Q390 74 362 74Q376 59 362 44Z" fill="#102845" stroke="#a78bfa" stroke-width="2"/><circle cx="417" cy="59" r="4" fill="#102845" stroke="#a78bfa" stroke-width="2"/><text x="420" y="90" text-anchor="middle" fill="#9db1cc" font-size="10">2 NC buttons in series</text></svg>`,
+    working:'By De Morgan\'s rule: (A·B)′ = A′ + B′ (NC parallel!) and (A+B)′ = A′ · B′ (NC series!). That is why NC buttons naturally build NAND and NOR.',
+    tt:{h:['A','B','NAND','NOR'],r:[[0,0,1,1],[0,1,1,0],[1,0,1,0],[1,1,0,0]]},
+    expr:'NAND: (A · B)′   |   NOR: (A + B)′',
+    derivation:['NAND (NC parallel): Conducts if A′=1 OR B′=1 → A′ + B′ = (A·B)′.','NOR (NC series): Conducts if A′=1 AND B′=1 → A′ · B′ = (A+B)′.'],
+    exp:{vars:2,fn:(a,b)=>({lbl:`NAND=${(a&b)^1}, NOR=${(a|b)^1}`,y:(a&b)^1})},
+    q:'How do you build a NOR gate using two NC (normally closed) push buttons?',
+    opts:['Wire the two NC buttons in parallel','Wire the two NC buttons in series','Use one NO and one NC button','Use one NO button'],
+    ans:1,
+    explain:'Two NC buttons in series give A′ · B′ = (A + B)′, which is NOR.'
+  },
+  {
+    tab:'6. Buffer & Summary',
+    title:'Buffer Gate & Complete Comparison',
+    intro:'A Buffer outputs the exact same logic state as its input (Y = A). In real hardware, buffers strengthen weak signals to drive heavier loads like LEDs.',
+    concept:'One Normally Open (NO) push button forms a Buffer. Pressed (1) turns the LED ON (1); released (0) turns the LED OFF (0).',
+    diagram:`<svg viewBox="0 0 560 110"><rect x="14" y="12" width="532" height="86" rx="10" fill="#0d1f3a" stroke="#263d5c"/><path d="M90 36V80L138 58Z" fill="#102845" stroke="#52dfad" stroke-width="2.5"/><line x1="50" y1="58" x2="90" y2="58" stroke="#9db1cc" stroke-width="2.5"/><line x1="138" y1="58" x2="210" y2="58" stroke="#52dfad" stroke-width="2.5"/><text x="38" y="62" fill="#eaf3ff" font-size="12">A</text><text x="380" y="52" text-anchor="middle" fill="#ffd166" font-size="14" font-family="monospace">Y = A (Buffer)</text><text x="380" y="74" text-anchor="middle" fill="#9db1cc" font-size="12">One NO button: LED follows button directly</text></svg>`,
+    working:'Notice the triangle has NO inversion bubble at its tip—that distinguishes a Buffer from a NOT gate.',
+    tt:{h:['A','Buffer (Y=A)','NOT (Y=A′)'],r:[[0,0,1],[1,1,0]]},
+    expr:'Y = A',
+    derivation:['At rest (A=0): NO button is open → LED OFF (0).','Pressed (A=1): NO button closes → LED ON (1).'],
+    exp:{vars:1,fn:a=>({lbl:`Buffer(${a}) = ${a}`,y:a})},
+    q:'Which visual feature distinguishes a NOT gate symbol from a Buffer symbol?',
+    opts:['A square body','An inversion bubble at the output tip','Two input wires','A curved back edge'],
+    ans:1,
+    explain:'Both use a triangle, but the NOT gate has a small inversion circle (bubble) on its output.'
+  }
+];
+
+let curLesson=0, lessonExpIn=[0,0], lessonPicked=null;
+function openLesson(i){curLesson=i;lessonExpIn=[0,0];lessonPicked=null;renderLesson();}
+function moveLesson(d){const n=curLesson+d;if(n>=0&&n<LESSONS.length)openLesson(n);}
+$('prevLesson').onclick=()=>moveLesson(-1);
+$('nextLesson').onclick=()=>moveLesson(1);
+
+function renderLesson(){
+  const L=LESSONS[curLesson];
+  $('ltabs').innerHTML=LESSONS.map((x,i)=>`<button class="${i===curLesson?'on':''}" onclick="openLesson(${i})">${x.tab}</button>`).join('');
+  $('lessonProgress').textContent=`Lesson ${curLesson+1} of ${LESSONS.length}`;
+  $('prevLesson').disabled=curLesson===0;
+  $('nextLesson').disabled=curLesson===LESSONS.length-1;
+
+  const ttHead=`<tr>${L.tt.h.map(h=>`<th>${h}</th>`).join('')}</tr>`;
+  const ttRows=L.tt.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  const ev=L.exp.fn(lessonExpIn[0],lessonExpIn[1]);
+  const swBtns=['A','B'].slice(0,L.exp.vars).map((v,idx)=>`<button class="${lessonExpIn[idx]?'primary':''}" onclick="lessonExpIn[${idx}]^=1;renderLesson()">${v} = ${lessonExpIn[idx]}</button>`).join('');
+
+  $('lessonBody').innerHTML=`
+    <div class="panel">
+      <div class="eyebrow">Lesson ${curLesson+1}</div>
+      <h2 style="margin:4px 0 8px">${L.title}</h2>
+      <p><b>1. Introduction:</b> ${L.intro}</p>
+      <p><b>2. Basic Concept:</b> ${L.concept}</p>
+    </div>
+    <div class="lesson-grid">
+      <div class="panel">
+        <h3>3. Diagram</h3>
+        <div style="background:#071326;border:1px solid #28405f;border-radius:12px;padding:8px">${L.diagram}</div>
+        <h3 style="margin-top:16px">4. Working Explanation</h3>
+        <p class="muted">${L.working}</p>
+        <h3 style="margin-top:16px">6. Boolean Expression</h3>
+        <div class="expr">${L.expr}</div>
+      </div>
+      <div class="panel">
+        <h3>5. Truth Table</h3>
+        <table class="tt">${ttHead}${ttRows}</table>
+        <h3 style="margin-top:16px">7. Step-by-Step Derivation</h3>
+        ${L.derivation.map(s=>`<div class="stepbox">${s}</div>`).join('')}
+      </div>
+    </div>
+    <div class="lesson-grid">
+      <div class="panel">
+        <h3>8. Interactive Experiment</h3>
+        <p class="muted small">Toggle inputs to test live:</p>
+        <div class="ctl">${swBtns}</div>
+        <div class="status ${ev.y?'hi':''}"><b>Result:</b> ${ev.lbl}</div>
+      </div>
+      <div class="panel">
+        <h3>9. Practice Question</h3>
+        <p>${L.q}</p>
+        <div>${L.opts.map((o,idx)=>`<button class="qoption ${lessonPicked===idx?'selected':''}" onclick="lessonPicked=${idx};renderLesson()">${String.fromCharCode(65+idx)}. ${o}</button>`).join('')}</div>
+        ${lessonPicked!==null?`<div class="result"><b>10. Answer Explanation:</b> <span class="${lessonPicked===L.ans?'correct':'wrong'}">${lessonPicked===L.ans?'Correct!':'Not quite.'}</span> ${L.explain}</div>`:'<p class="small">Select an option to view <b>10. Answer Explanation</b>.</p>'}
+      </div>
+    </div>`;
+}
+openLesson(0);
+</script>
+
+<div class="sx-shell" data-track="digital" data-sx-injected>
+  <div class="sx-footerbar">
+    <a class="sx-btn sx-prev" href="#">&#8592; Prev</a>
+    <a class="sx-btn sx-next" href="#">Next &#8594;</a>
+  </div>
+  <footer class="sx-footer">
+    <div class="sx-footer-inner">
+      <div class="sx-footer-links">
+        <a href="/">Home</a>
+        <a href="/analog/">Analog</a>
+        <a href="/digital/">Digital</a>
+      </div>
+      <p class="sx-footer-copy">&copy; <span class="sx-year"></span> SPECTRIX Engineering Labs</p>
+      <p class="sx-footer-tagline">Beyond Circuits. Beyond Limits.</p>
+    </div>
+  </footer>
+</div>
+<script src="/spectrix-registry.js" defer data-sx-injected></script>
+<script src="/spectrix-shell.js" defer data-sx-injected></script>
+</body>
+</html>
