@@ -1,105 +1,310 @@
+/* ---------- Floating button ---------- */
 .spectra-fab {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 9999;
-  padding: 12px 18px;
-  border: none;
+  height: 60px;
+  padding: 2px;
+  border: 0;
   border-radius: 999px;
-  background: #6c47ff;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
+  overflow: hidden;
+  isolation: isolate;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  background: transparent;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), 0 0 46px rgba(139, 92, 246, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: spx-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards,
+    spx-glow 3.2s ease-in-out 0.7s infinite;
+  transition: transform 0.25s ease;
+}
+.spectra-fab:hover {
+  transform: translateY(-2px);
+}
+.spectra-fab:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
 }
 
+/* rotating gradient ring */
+.spectra-fab::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 400%;
+  aspect-ratio: 1;
+  z-index: 0;
+  background: conic-gradient(from 0deg, #22d3ee, #6366f1, #a855f7, #22d3ee);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: spx-spin 4s linear infinite;
+}
+
+.spectra-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.22), transparent 55%),
+    #070b18;
+  color: #e2e8f0;
+}
+
+.spectra-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.spectra-icon svg {
+  transition: transform 0.4s ease;
+}
+.spectra-fab:hover .spectra-icon svg {
+  transform: rotate(18deg) scale(1.12);
+}
+
+/* small "online" dot */
+.spectra-dot {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid #070b18;
+}
+
+/* label: slides out on hover, focus, or briefly on first appearance */
+.spectra-label {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #67e8f9, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: max-width 0.35s ease, opacity 0.25s ease, margin-left 0.35s ease;
+}
+.spectra-fab:hover .spectra-label,
+.spectra-fab:focus-visible .spectra-label,
+.spectra-fab.show-label .spectra-label {
+  max-width: 120px;
+  margin-left: 10px;
+  opacity: 1;
+}
+
+/* ---------- Chat panel ---------- */
 .spectra-panel {
   position: fixed;
-  right: 20px;
-  bottom: 80px;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: 96px;
   z-index: 9999;
-  width: 340px;
-  max-width: calc(100vw - 40px);
-  height: 460px;
-  max-height: calc(100vh - 110px);
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 480px;
+  max-height: calc(100vh - 130px);
   display: flex;
   flex-direction: column;
-  background: #fff;
-  color: #222;
-  border-radius: 14px;
   overflow: hidden;
-  font-family: system-ui, sans-serif;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 18px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: rgba(8, 12, 24, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.18);
+  transform-origin: bottom right;
+  animation: spx-pop 0.25s ease-out;
 }
 
 .spectra-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 12px 14px;
-  background: #6c47ff;
-  color: #fff;
-  font-weight: 600;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.16));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-
-.spectra-header button {
+.spectra-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #070b18;
+  border: 1px solid rgba(103, 232, 249, 0.5);
+}
+.spectra-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  line-height: 1.2;
+}
+.spectra-title strong {
+  font-size: 15px;
+}
+.spectra-title small {
+  font-size: 11px;
+  color: #34d399;
+}
+.spectra-close {
   background: none;
   border: none;
-  color: #fff;
-  font-size: 22px;
+  color: #94a3b8;
+  font-size: 24px;
+  line-height: 1;
   cursor: pointer;
+}
+.spectra-close:hover {
+  color: #fff;
 }
 
 .spectra-messages {
   flex: 1;
-  padding: 12px;
+  padding: 14px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
 .spectra-msg {
   max-width: 85%;
-  padding: 8px 12px;
-  border-radius: 12px;
+  padding: 9px 13px;
+  border-radius: 14px;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.45;
   white-space: pre-wrap;
+  word-break: break-word;
 }
-
 .spectra-msg.assistant {
   align-self: flex-start;
-  background: #f0eeff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom-left-radius: 4px;
 }
-
 .spectra-msg.user {
   align-self: flex-end;
-  background: #6c47ff;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1 60%, #8b5cf6);
   color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* typing dots */
+.spectra-typing {
+  display: flex;
+  gap: 5px;
+  padding: 12px 14px;
+}
+.spectra-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #67e8f9;
+  animation: spx-dot 1.2s infinite ease-in-out;
+}
+.spectra-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.spectra-typing span:nth-child(3) {
+  animation-delay: 0.3s;
 }
 
 .spectra-input {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   padding: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-
 .spectra-input input {
   flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
   font-size: 14px;
+  outline: none;
+}
+.spectra-input input::placeholder {
+  color: #64748b;
+}
+.spectra-input input:focus {
+  border-color: #22d3ee;
+}
+.spectra-input button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #22d3ee, #6366f1 60%, #a855f7);
+  cursor: pointer;
+}
+.spectra-input button:hover {
+  filter: brightness(1.15);
 }
 
-.spectra-input button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #6c47ff;
-  color: #fff;
-  cursor: pointer;
+/* ---------- Animations ---------- */
+@keyframes spx-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes spx-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(20px);
+  }
+}
+@keyframes spx-glow {
+  50% {
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.55), 0 0 64px rgba(139, 92, 246, 0.4),
+      0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+@keyframes spx-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+}
+@keyframes spx-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 480px) {
+  .spectra-panel {
+    right: 16px;
+    bottom: 92px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spectra-fab,
+  .spectra-fab::before,
+  .spectra-panel,
+  .spectra-typing span {
+    animation: none;
+  }
 }
